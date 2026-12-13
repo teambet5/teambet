@@ -1,5 +1,6 @@
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+
 import {
   getAuth,
   signInWithEmailAndPassword,
@@ -11,7 +12,7 @@ import {
   ref,
   get
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+
 const firebaseConfig = {
   apiKey: "AIzaSyAhIB4eW8AD7cVw_otGoKuSEhGIo1wXoTk",
   authDomain: "teambet-fb537.firebaseapp.com",
@@ -33,25 +34,22 @@ window.adminLogin = async function () {
   const message = document.getElementById("adminMessage");
 
   try {
+    message.innerText = "Checking Admin...";
+
     const result = await signInWithEmailAndPassword(
       auth, email, password
     );
 
-    const adminCheck = await get(
-      ref(db, "admins/" + result.user.uid)
-    );
-    console.log("Login UID:", result.user.uid);
-console.log("Admin Data:", adminCheck.val());
+    const uid = result.user.uid;
 
-if (adminCheck.val() === true) {
-  message.innerText = "Admin Login Successful!";
-  window.location.href = "dashboard.html";
-} else {
-  await signOut(auth);
-  message.innerText = "Access Denied: Not an Admin";
-}
-console.log("Login UID:", result.user.uid);
-console.log("Admin Data:", adminCheck.val());
+    const adminCheck = await get(
+      ref(db, "admins/" + uid)
+    );
+
+    console.log("Login UID:", uid);
+    console.log("Admin Data:", adminCheck.val());
+    console.log("Admin Exists:", adminCheck.exists());
+
     if (adminCheck.val() === true) {
       message.innerText = "Admin Login Successful!";
       window.location.href = "dashboard.html";
@@ -61,7 +59,8 @@ console.log("Admin Data:", adminCheck.val());
     }
 
   } catch (error) {
+    console.error(error);
     message.innerText = error.message;
   }
 };
-    
+          
