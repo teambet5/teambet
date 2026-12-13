@@ -57,7 +57,7 @@ console.log("Type:", typeof adminCheck.val());
 
     if (adminCheck.val() === true) {
       message.innerText = "Admin Login Successful!";
-      window.location.href = "dashboard.html";
+      window.location.href = "./dashboard.html";
     } else {
       await signOut(auth);
       message.innerText = "Access Denied: Not an Admin";
