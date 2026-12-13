@@ -48,6 +48,10 @@ window.adminLogin = async function () {
 
     console.log("Login UID:", uid);
     console.log("Admin Data:", adminCheck.val());
+    console.log("UID:", result.user.uid);
+console.log("Database Path:", "admins/" + result.user.uid);
+console.log("Value:", adminCheck.val());
+console.log("Type:", typeof adminCheck.val());
     console.log("Admin Exists:", adminCheck.exists());
 
     if (adminCheck.val() === true) {
