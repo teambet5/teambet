@@ -1,0 +1,52 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TeamBet Admin Login</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body {
+  background: #101b16;
+  color: white;
+  font-family: Arial;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+.admin-box {
+  background: #1c3025;
+  padding: 25px;
+  border-radius: 12px;
+  width: 85%;
+  max-width: 350px;
+}
+input, button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 12px;
+  box-sizing: border-box;
+  border-radius: 6px;
+}
+button {
+  background: #20b96b;
+  color: white;
+  border: none;
+  font-weight: bold;
+}
+</style>
+</head>
+<body>
+<div class="admin-box">
+<h2>🏏 TeamBet Admin</h2>
+<p>Admin Login</p>
+<input type="email" id="adminEmail" placeholder="Admin Email">
+<input type="password" id="adminPassword" placeholder="Password">
+<button onclick="adminLogin()">Login</button>
+<p id="adminMessage"></p>
+</div>
+<script type="module" src="admin.js"></script>
+</body>
+</html>
