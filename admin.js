@@ -40,7 +40,7 @@ window.adminLogin = async function () {
     const uid = result.user.uid;
 
     const snapshot = await get(ref(db, "admins/" + uid));
-
+console.log("UID:", uid, "Admin Value:", snapshot.val());
     if (snapshot.val() === true) {
       message.innerText = "Admin Login Successful!";
     } else {
