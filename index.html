@@ -1,0 +1,186 @@
+
+<!DOCTYPE html>
+< lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TeamBet - Cricket Prediction</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<>
+
+    <header>
+        <h1>🏏 TeamBet</h1>
+        <p>Predict • Play • Win Points</p>
+    </header>
+
+    <main>
+        <section class="wallet">
+            <h2>My Virtual Wallet</h2>
+            <h1 id="balance">1000 Points</h1>
+
+        </section>
+
+        <section class="match">
+            <h2>🏆 Upcoming Match</h2>
+            <h3>India 🇮🇳 vs Australia 🇦🇺</h3>
+            <p>Choose your predicted winner</p>
+
+            <button onclick="predict('India')">
+                India
+            </button>
+
+            <button onclick="predict('Australia')">
+                Australia
+            </button>
+
+            <p id="result">Make your prediction!</p>
+        </section>
+    </main>
+
+<section id="account">
+  <h2>TeamBet Account</h2>
+
+  <h3>Create Account</h3>
+  <button onclick="registerUser()">Register</button>
+  <input id="regEmail" type="email" placeholder="Enter Email">
+  <input id="regPassword" type="password" placeholder="Create Password">
+  <button id="logoutBtn">Logout</button>
+
+  <hr>
+
+  <h3>Login</h3>
+  <input id="loginEmail" type="email" placeholder="Enter Email">
+  <input id="loginPassword" type="password" placeholder="Enter Password">
+  <button onclick="loginUser()">Login</button>
+
+  <p id="authMessage">Please Login or Register</p>
+  <button id="logoutBtn">Logout</button>
+</section>
+
+    <footer>
+        <p>© 2026 TeamBet</p>
+        <p>No real money betting. Virtual points only.</p>
+    </footer>
+
+    
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+
+import {
+  getDatabase,
+  ref,
+  get,
+  runTransaction
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "teambet-fb537.firebaseapp.com",
+  databaseURL: "https://teambet-fb537-default-rtdb.firebaseio.com/",
+  projectId: "teambet-fb537",
+  storageBucket: "teambet-fb537.firebasestorage.app",
+  messagingSenderId: "20120888348",
+  appId: "1:20120888348:web:8157771291b6e13f102bd9"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+async function loadWallet(user) {
+  const walletRef = ref(db, "wallets/" + user.uid);
+
+  await runTransaction(walletRef, current => {
+    if (current === null) {
+      return { balance: 500, createdAt: Date.now() };
+    }
+    return current;
+  });
+
+  const snapshot = await get(walletRef);
+  document.getElementById("balance").innerText =
+    snapshot.val().balance + " Points";
+}
+
+window.registerUser = async function() {
+  const email = document.getElementById("regEmail").value.trim();
+  const password = document.getElementById("regPassword").value;
+
+  try {
+    const result = await createUserWithEmailAndPassword(
+      auth, email, password
+    );
+
+    await loadWallet(result.user);
+    document.getElementById("authMessage").innerText =
+      "Registration Successful!";
+  } catch (error) {
+    document.getElementById("authMessage").innerText =
+      error.code + ": " + error.message;
+  }
+};
+
+window.loginUser = async function() {
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    document.getElementById("authMessage").innerText =
+      "Login Successful!";
+
+    window.location.href = "dashboard.html";
+  } catch (error) {
+    document.getElementById("authMessage").innerText =
+      error.code + ": " + error.message;
+  }
+};
+
+window.logoutUser = async function() {
+  try {
+    await signOut(auth);
+    window.location.replace("index.html");
+  } catch (error) {
+    alert(error.message);
+  }
+};
+
+onAuthStateChanged(auth, async user => {
+  if (user) {
+    document.getElementById("authMessage").innerText =
+      "Logged in: " + user.email;
+
+    try {
+      await loadWallet(user);
+    } catch (error) {
+      console.error(error);
+    }
+  }
+});
+
+document.getElementById("logoutBtn").onclick = window.logoutUser;
+
+console.log("Firebase Connected Successfully!");
+</script>
+<!-- ADMIN DASHBOARD -->
+<section id="adminDashboard" style="display:none; padding:20px; background:#102b20; color:white;">
+  <h2>TeamBet Admin Dashboard</h2>
+  <h3>Wallet Management</h3>
+  <input type="email" id="userEmail" placeholder="User Email">
+  <input type="number" id="walletPoints" placeholder="Points">
+  <button onclick="addWalletPoints()">Add Points</button>
+  <button onclick="deductWalletPoints()">Deduct Points</button>
+  <p id="adminMessage"></p>
+</section>
+
+</body>
+</html>
