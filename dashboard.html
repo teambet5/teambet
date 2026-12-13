@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>TeamBet Admin Dashboard</title>
+
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -12,6 +13,7 @@
       color: white;
       padding: 20px;
     }
+
     .container {
       max-width: 600px;
       margin: 40px auto;
@@ -19,7 +21,9 @@
       padding: 25px;
       border-radius: 12px;
     }
+
     h1 { color: #fbbf24; }
+
     button {
       background: #dc2626;
       color: white;
@@ -30,44 +34,26 @@
     }
   </style>
 </head>
+
 <body>
+
   <div class="container">
     <h1>TeamBet Admin Dashboard</h1>
-    <h3>Welcome, Admin!</h3>
-    <p>Admin login successful.</p>
-    <button onclick="logout()">Logout</button>
+
+    <p id="dashboardMessage">
+      Checking Admin Access...
+    </p>
+
+    <h2>Admin Panel</h2>
+
+    <p id="adminEmail">Loading...</p>
+
+    <button onclick="logoutAdmin()">
+      Logout
+    </button>
   </div>
 
-  <script type="module">
-    import { getAuth, signOut }
-    from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-
-    import { initializeApp }
-    from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-
-    const firebaseConfig = {
-  apiKey: "AIzaSyAhIB4eW8AD7cVw_otGoKuSEhGIo1wXoTk",
-  authDomain: "teambet-fb537.firebaseapp.com",
-  databaseURL: "https://teambet-fb537-default-rtdb.firebaseio.com",
-  projectId: "teambet-fb537",
-  storageBucket: "teambet-fb537.firebasestorage.app",
-  messagingSenderId: "20120888348",
-  appId: "1:20120888348:web:8157771291b6e13f102bd9",
-  measurementId: "G-QGG6FPG7Z8"
-};
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-
-    if (!auth.currentUser) {
-      window.location.href = "admin.html";
-    }
-
-    window.logout = async function() {
-      await signOut(auth);
-      window.location.href = "admin.html";
-    };
-  </script>
   <script type="module" src="dashboard.js"></script>
+
 </body>
 </html>
