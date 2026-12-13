@@ -36,8 +36,10 @@ if (message) {
 
 onAuthStateChanged(auth, async (user) => {
   if (!user) {
-    window.location.replace("admin.html");
-    return;
+  if (message) {
+    message.innerText = "No Firebase User Session Found";
+  }
+  return;
   }
 
   try {
