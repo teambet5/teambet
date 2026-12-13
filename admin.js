@@ -1,18 +1,17 @@
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 import {
   getAuth,
   signInWithEmailAndPassword,
   signOut
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
 import {
   getDatabase,
   ref,
   get
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
-
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: "AIzaSyAhIB4eW8AD7cVw_otGoKuSEhGIo1wXoTk",
   authDomain: "teambet-fb537.firebaseapp.com",
@@ -29,26 +28,40 @@ const auth = getAuth(app);
 const db = getDatabase(app);
 
 window.adminLogin = async function () {
-  const email = document.getElementById("adminEmail").value.trim();
+  const email = document.getElementById("adminEmail").value;
   const password = document.getElementById("adminPassword").value;
   const message = document.getElementById("adminMessage");
 
-  message.innerText = "Checking Admin...";
-
   try {
-    const result = await signInWithEmailAndPassword(auth, email, password);
-    const uid = result.user.uid;
+    const result = await signInWithEmailAndPassword(
+      auth, email, password
+    );
 
-    const snapshot = await get(ref(db, "admins/" + uid));
-console.log("UID:", uid, "Admin Value:", snapshot.val());
-    if (snapshot.val() === true) {
+    const adminCheck = await get(
+      ref(db, "admins/" + result.user.uid)
+    );
+    console.log("Login UID:", result.user.uid);
+console.log("Admin Data:", adminCheck.val());
+
+if (adminCheck.val() === true) {
+  message.innerText = "Admin Login Successful!";
+  window.location.href = "dashboard.html";
+} else {
+  await signOut(auth);
+  message.innerText = "Access Denied: Not an Admin";
+}
+console.log("Login UID:", result.user.uid);
+console.log("Admin Data:", adminCheck.val());
+    if (adminCheck.val() === true) {
       message.innerText = "Admin Login Successful!";
+      window.location.href = "dashboard.html";
     } else {
-      message.innerText = "You are not an authorized Admin.";
       await signOut(auth);
+      message.innerText = "Access Denied: Not an Admin";
     }
 
   } catch (error) {
-    message.innerText = "Error: " + error.message;
+    message.innerText = error.message;
   }
 };
+    
