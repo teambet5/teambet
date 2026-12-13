@@ -48,6 +48,7 @@ window.adminLogin = async function () {
 
     console.log("Login UID:", uid);
     console.log("Admin Data:", adminCheck.val());
+    message.innerText = "Admin Value: " + adminCheck.val();
     console.log("UID:", result.user.uid);
 console.log("Database Path:", "admin/" + result.user.uid);
 console.log("Value:", adminCheck.val());
