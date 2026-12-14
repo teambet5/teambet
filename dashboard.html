@@ -4,221 +4,69 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TeamBet Premium Gold Dashboard</title>
+<title>TeamBet Premium Dashboard</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial;background:#080d18;color:white}
+header{height:70px;background:#101827;border-bottom:1px solid #b18b35;display:flex;justify-content:space-between;align-items:center;padding:0 20px;position:sticky;top:0;z-index:10}
+.logo{font-size:23px;font-weight:bold;color:#e9bd55}
+.admin-badge{color:#e9bd55;font-size:12px;border:1px solid #806323;padding:8px 12px;border-radius:20px}
+.layout{display:flex;min-height:calc(100vh - 70px)}
+.sidebar{width:230px;background:#101827;border-right:1px solid #273349;padding:22px 14px}
+.sidebar h4{color:#8995a8;font-size:11px;margin:10px 12px 18px}
+.nav-item{padding:14px;margin-bottom:8px;border-radius:9px;cursor:pointer;color:#cbd5e1;font-size:14px}
+.nav-item:hover,.nav-item.active{background:#292719;color:#edc45f;border-left:3px solid #edc45f}
+.main{flex:1;padding:25px;min-width:0}
+.welcome{margin-bottom:25px}
+.welcome h1{font-size:26px;color:#f2d17b;margin-bottom:8px}
+.welcome p{color:#94a3b8;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.card{background:linear-gradient(145deg,#182338,#101827);border:1px solid #344052;border-radius:13px;padding:20px}
+.card .icon{font-size:25px}
+.card h2{color:#eac15b;font-size:27px;margin:15px 0 7px}
+.card p{color:#a4afbf;font-size:12px}
+.section-title{color:#f0cf78;margin:30px 0 15px;font-size:18px}
+.management{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.menu-card{display:flex;align-items:center;gap:15px;padding:19px;border:1px solid #303d50;background:#131f32;border-radius:12px;cursor:pointer}
+.menu-card:hover{border-color:#d6ad4d;background:#20283a}
+.menu-card .icon{font-size:28px}
+.menu-card h3{font-size:14px;margin-bottom:6px}
+.menu-card p{color:#94a3b8;font-size:11px}
+.quick{margin-top:25px;padding:20px;background:#131f32;border:1px solid #303d50;border-radius:12px}
+.quick p{color:#94a3b8;font-size:13px;margin-top:10px}
+.logout{width:100%;padding:14px;margin-top:25px;background:#3b2028;border:1px solid #8e3948;color:#ff929e;border-radius:9px;font-size:14px;font-weight:bold;cursor:pointer}
+footer{text-align:center;color:#64748b;margin-top:30px;font-size:11px}
+.hidden{display:none!important}
 
-body{
-  font-family:Arial,sans-serif;
-  background:#080d18;
-  color:#fff;
-}
+.panel{background:#131f32;border:1px solid #344052;border-radius:13px;padding:20px;margin-bottom:18px}
+.panel h3{color:#edc45f;margin-bottom:16px}
+.field{margin-bottom:13px}
+.field label{display:block;color:#aab6c8;font-size:12px;margin-bottom:7px}
+.field input,.field select{width:100%;padding:13px;background:#080d18;color:white;border:1px solid #39465b;border-radius:8px;outline:none}
+.field input:focus,.field select:focus{border-color:#e9bd55}
+.gold-btn{background:#d4ad4c;color:#111827;border:0;padding:13px 18px;border-radius:8px;font-weight:bold;cursor:pointer}
+.red-btn{background:#612c37;color:white;border:1px solid #a84a5b;padding:9px 12px;border-radius:7px;cursor:pointer}
+.match-card{background:#182338;border:1px solid #39465b;border-radius:12px;padding:16px;margin-top:13px}
+.match-card h3{color:#f0cf78;margin-bottom:10px}
+.match-card p{color:#cbd5e1;font-size:13px;margin:7px 0}
+.match-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;background:#263b30;color:#75e3a1;font-size:11px}
+.message{color:#f0cf78;font-size:13px;margin-top:12px}
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 
-header{
-  height:70px;
-  background:#101827;
-  border-bottom:1px solid #b18b35;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  padding:0 20px;
-  position:sticky;
-  top:0;
-  z-index:10;
-}
-
-.logo{
-  font-size:23px;
-  font-weight:bold;
-  color:#e9bd55;
-}
-
-.admin-badge{
-  color:#e9bd55;
-  font-size:12px;
-  border:1px solid #806323;
-  padding:8px 12px;
-  border-radius:20px;
-}
-
-.layout{
-  display:flex;
-  min-height:calc(100vh - 70px);
-}
-
-.sidebar{
-  width:230px;
-  background:#101827;
-  border-right:1px solid #273349;
-  padding:22px 14px;
-}
-
-.sidebar h4{
-  color:#8995a8;
-  font-size:11px;
-  margin:10px 12px 18px;
-  letter-spacing:1px;
-}
-
-.nav-item{
-  padding:14px;
-  margin-bottom:8px;
-  border-radius:9px;
-  cursor:pointer;
-  color:#cbd5e1;
-  font-size:14px;
-  transition:.2s;
-}
-
-.nav-item:hover,.nav-item.active{
-  background:#292719;
-  color:#edc45f;
-  border-left:3px solid #edc45f;
-}
-
-.main{
-  flex:1;
-  padding:25px;
-  min-width:0;
-}
-
-.welcome{
-  margin-bottom:25px;
-}
-
-.welcome h1{
-  font-size:26px;
-  color:#f2d17b;
-  margin-bottom:8px;
-}
-
-.welcome p{
-  color:#94a3b8;
-  font-size:13px;
-}
-
-.stats{
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:16px;
-}
-
-.card{
-  background:linear-gradient(145deg,#182338,#101827);
-  border:1px solid #344052;
-  border-radius:13px;
-  padding:20px;
-  min-width:0;
-}
-
-.card .icon{
-  font-size:25px;
-}
-
-.card h2{
-  color:#eac15b;
-  font-size:27px;
-  margin:15px 0 7px;
-}
-
-.card p{
-  color:#a4afbf;
-  font-size:12px;
-}
-
-.section-title{
-  color:#f0cf78;
-  margin:30px 0 15px;
-  font-size:18px;
-}
-
-.management{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:14px;
-}
-
-.menu-card{
-  display:flex;
-  align-items:center;
-  gap:15px;
-  padding:19px;
-  border:1px solid #303d50;
-  background:#131f32;
-  border-radius:12px;
-  cursor:pointer;
-  transition:.2s;
-}
-
-.menu-card:hover{
-  border-color:#d6ad4d;
-  background:#20283a;
-  transform:translateY(-2px);
-}
-
-.menu-card .icon{
-  font-size:28px;
-}
-
-.menu-card h3{
-  font-size:14px;
-  margin-bottom:6px;
-}
-
-.menu-card p{
-  color:#94a3b8;
-  font-size:11px;
-}
-
-.quick{
-  margin-top:25px;
-  padding:20px;
-  background:#131f32;
-  border:1px solid #303d50;
-  border-radius:12px;
-}
-
-.quick p{
-  color:#94a3b8;
-  font-size:13px;
-  margin-top:10px;
-}
-
-.logout{
-  width:100%;
-  padding:14px;
-  margin-top:25px;
-  background:#3b2028;
-  border:1px solid #8e3948;
-  color:#ff929e;
-  border-radius:9px;
-  font-size:14px;
-  font-weight:bold;
-  cursor:pointer;
-}
-
-footer{
-  text-align:center;
-  color:#64748b;
-  margin-top:30px;
-  font-size:11px;
-}
-
-@media(max-width:900px){
-  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){
-  .sidebar{width:65px;padding:15px 7px}
-  .sidebar h4,.nav-text{display:none}
-  .nav-item{text-align:center;padding:14px 5px;font-size:19px}
-  .main{padding:17px 12px}
-  .welcome h1{font-size:21px}
-  .management{grid-template-columns:1fr}
-  .card{padding:14px}
-  .card h2{font-size:22px}
-  header{padding:0 13px}
+.sidebar{width:65px;padding:15px 7px}
+.sidebar h4,.nav-text{display:none}
+.nav-item{text-align:center;padding:14px 5px;font-size:19px}
+.main{padding:17px 12px}
+.welcome h1{font-size:21px}
+.management{grid-template-columns:1fr}
+.card{padding:14px}
+.card h2{font-size:22px}
+header{padding:0 13px}
+.match-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -226,113 +74,211 @@ footer{
 <body>
 
 <header>
-  <div class="logo">🏏 TeamBet</div>
-  <div class="admin-badge">● ADMIN PANEL</div>
+<div class="logo">🏏 TeamBet</div>
+<div class="admin-badge">● ADMIN PANEL</div>
 </header>
 
 <div class="layout">
 
 <aside class="sidebar">
-  <h4>MAIN MENU</h4>
+<h4>MAIN MENU</h4>
 
-  <div class="nav-item active" onclick="go('dashboard')">🏠 <span class="nav-text">Dashboard</span></div>
-  <div class="nav-item" onclick="go('users')">👥 <span class="nav-text">Users</span></div>
-  <div class="nav-item" onclick="go('matches')">🏏 <span class="nav-text">Matches</span></div>
-  <div class="nav-item" onclick="go('transactions')">📜 <span class="nav-text">Transactions</span></div>
-  <div class="nav-item" onclick="go('settings')">⚙️ <span class="nav-text">Settings</span></div>
-  <div class="nav-item" onclick="go('profile')">👤 <span class="nav-text">Profile</span></div>
+<div class="nav-item active" onclick="showPage('dashboard',this)">🏠 <span class="nav-text">Dashboard</span></div>
+<div class="nav-item" onclick="go('users')">👥 <span class="nav-text">Users</span></div>
+<div class="nav-item" onclick="showPage('matches',this)">🏏 <span class="nav-text">Matches</span></div>
+<div class="nav-item" onclick="go('transactions')">📜 <span class="nav-text">Transactions</span></div>
+<div class="nav-item" onclick="go('settings')">⚙️ <span class="nav-text">Settings</span></div>
+<div class="nav-item" onclick="go('profile')">👤 <span class="nav-text">Profile</span></div>
 </aside>
 
 <main class="main">
 
-  <div class="welcome">
-    <h1>Dashboard Overview</h1>
-    <p>Welcome back, Administrator 👋</p>
-  </div>
+<!-- DASHBOARD -->
 
-  <div class="stats">
+<section id="dashboardPage">
 
-    <div class="card">
-      <div class="icon">👥</div>
-      <h2 id="totalUsers">--</h2>
-      <p>Total Users</p>
-    </div>
+<div class="welcome">
+<h1>Dashboard Overview</h1>
+<p>Welcome back, Administrator 👋</p>
+</div>
 
-    <div class="card">
-      <div class="icon">🏆</div>
-      <h2 id="totalMatches">--</h2>
-      <p>Total Matches</p>
-    </div>
+<div class="stats">
 
-    <div class="card">
-      <div class="icon">🪙</div>
-      <h2 id="totalbalance">--</h2>
-      <p>Total Balance</p>
-    </div>
+<div class="card">
+<div class="icon">👥</div>
+<h2 id="totalUsers">--</h2>
+<p>Total Users</p>
+</div>
 
-    <div class="card">
-      <div class="icon">🟢</div>
-      <h2 id="activeMatches">--</h2>
-      <p>Active Matches</p>
-    </div>
+<div class="card">
+<div class="icon">🏆</div>
+<h2 id="totalMatches">--</h2>
+<p>Total Matches</p>
+</div>
 
-  </div>
+<div class="card">
+<div class="icon">🪙</div>
+<h2 id="totalbalance">--</h2>
+<p>Total Balance</p>
+</div>
 
-  <h2 class="section-title">⚙️ Management Center</h2>
+<div class="card">
+<div class="icon">🟢</div>
+<h2 id="activeMatches">--</h2>
+<p>Live Matches</p>
+</div>
 
-  <div class="management">
+</div>
 
-    <div class="menu-card" onclick="go('users')">
-      <div class="icon">👥</div>
-      <div>
-        <h3>Manage Users</h3>
-        <p>View user accounts</p>
-      </div>
-    </div>
+<h2 class="section-title">⚙️ Management Center</h2>
 
-    <div class="menu-card" onclick="go('matches')">
-      <div class="icon">🏏</div>
-      <div>
-        <h3>Manage Matches</h3>
-        <p>Manage sports matches</p>
-      </div>
-    </div>
+<div class="management">
 
-    <div class="menu-card" onclick="go('transactions')">
-      <div class="icon">📜</div>
-      <div>
-        <h3>Transaction History</h3>
-        <p>Real balance score</p>
-      </div>
-    </div>
+<div class="menu-card" onclick="go('users')">
+<div class="icon">👥</div>
+<div><h3>Manage Users</h3><p>View user accounts</p></div>
+</div>
 
-    <div class="menu-card" onclick="go('settings')">
-      <div class="icon">⚙️</div>
-      <div>
-        <h3>Settings</h3>
-        <p>Dashboard settings</p>
-      </div>
-    </div>
+<div class="menu-card" onclick="showPage('matches')">
+<div class="icon">🏏</div>
+<div><h3>Manage Matches</h3><p>Manage sports matches</p></div>
+</div>
 
-    <div class="menu-card" onclick="go('profile')">
-      <div class="icon">👤</div>
-      <div>
-        <h3>Admin Profile</h3>
-        <p>Administrator information</p>
-      </div>
-    </div>
+<div class="menu-card" onclick="go('transactions')">
+<div class="icon">📜</div>
+<div><h3>Transaction History</h3><p>Virtual points history</p></div>
+</div>
 
-  </div>
+<div class="menu-card" onclick="go('settings')">
+<div class="icon">⚙️</div>
+<div><h3>Settings</h3><p>Dashboard settings</p></div>
+</div>
 
-  <div class="quick">
-    <h3>🏆 TeamBet Control Center</h3>
-    <p>Manage your platform, users and sports matches from one place.</p>
-    <p>Virtual points only • No real-money transactions</p>
-  </div>
+<div class="menu-card" onclick="go('profile')">
+<div class="icon">👤</div>
+<div><h3>Admin Profile</h3><p>Administrator information</p></div>
+</div>
 
-  <button class="logout" onclick="logoutAdmin()">↪ Logout Admin</button>
+</div>
 
-  <footer>TeamBet Admin Panel © 2026</footer>
+<div class="quick">
+<h3>🏆 TeamBet Control Center</h3>
+<p>Manage users and sports matches.</p>
+<p>Virtual points only • No real-money transactions</p>
+</div>
+
+<button class="logout" onclick="logoutAdmin()">↪ Logout Admin</button>
+
+</section>
+
+
+<!-- ADMIN MATCHES -->
+
+<section id="matchesPage" class="hidden">
+
+<div class="welcome">
+<h1>🏏 Admin Matches</h1>
+<p>Manage and update sports match information.</p>
+</div>
+
+<div class="panel">
+<h3>➕ Add New Match</h3>
+
+<form id="matchForm">
+
+<div class="field">
+<label>Match Name</label>
+<input id="matchName" placeholder="Example: India vs Australia" required>
+</div>
+
+<div class="match-grid">
+
+<div class="field">
+<label>Team A</label>
+<input id="teamA" placeholder="Team A" required>
+</div>
+
+<div class="field">
+<label>Team B</label>
+<input id="teamB" placeholder="Team B" required>
+</div>
+
+<div class="field">
+<label>Match Date</label>
+<input id="matchDate" type="date" required>
+</div>
+
+<div class="field">
+<label>Match Time</label>
+<input id="matchTime" type="time" required>
+</div>
+
+<div class="field">
+<label>Match Status</label>
+<select id="matchStatus">
+<option value="Upcoming">Upcoming</option>
+<option value="Live">Live</option>
+<option value="Completed">Completed</option>
+</select>
+</div>
+
+<div class="field">
+<label>Sport</label>
+<select id="matchSport">
+<option>Cricket</option>
+<option>Football</option>
+<option>Other</option>
+</select>
+</div>
+
+</div>
+
+<button class="gold-btn" type="submit" id="saveMatchBtn">Save Match</button>
+<button class="red-btn hidden" type="button" id="cancelEdit">Cancel Edit</button>
+
+<p id="formMessage" class="message"></p>
+
+</form>
+</div>
+
+<div class="panel">
+<h3>📊 Update Match Score</h3>
+
+<div class="field">
+<label>Select Match</label>
+<select id="scoreMatch">
+<option value="">Select Match</option>
+</select>
+</div>
+
+<div class="match-grid">
+
+<div class="field">
+<label>Team A Score</label>
+<input id="scoreA" placeholder="Example: 120/3">
+</div>
+
+<div class="field">
+<label>Team B Score</label>
+<input id="scoreB" placeholder="Example: 90/2">
+</div>
+
+</div>
+
+<button class="gold-btn" onclick="updateScore()">Update Score</button>
+<p id="scoreMessage" class="message"></p>
+</div>
+
+<div class="panel">
+<h3>🏆 All Matches</h3>
+<div id="matchesList">Loading matches...</div>
+</div>
+
+<button class="logout" onclick="logoutAdmin()">↪ Logout Admin</button>
+
+</section>
+
+<footer>TeamBet Admin Panel © 2026</footer>
 
 </main>
 </div>
@@ -341,19 +287,247 @@ footer{
 
 <script>
 function go(page){
-  const pages={
-    users:'users.html',
-    matches:'matches.html',
-    transactions:'transactions.html',
-    settings:'settings.html',
-    profile:'profile.html',
-    dashboard:'dashboard.html'
-  };
-
-  if(pages[page]){
-    window.location.href=pages[page];
-  }
+const pages={
+users:'users.html',
+transactions:'transactions.html',
+settings:'settings.html',
+profile:'profile.html'
+};
+if(pages[page]) window.location.href=pages[page];
 }
+
+function showPage(page,btn){
+document.getElementById('dashboardPage').classList.toggle('hidden',page!=='dashboard');
+document.getElementById('matchesPage').classList.toggle('hidden',page!=='matches');
+
+document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));
+
+if(btn) btn.classList.add('active');
+else{
+document.querySelectorAll('.nav-item').forEach(x=>{
+if(x.textContent.includes(page==='matches'?'Matches':'Dashboard')) x.classList.add('active');
+});
+}
+}
+</script>
+
+<script type="module">
+
+import {getApps,initializeApp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import {getAuth,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import {getDatabase,ref,push,set,update,remove,onValue} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+const firebaseConfig={
+apiKey:"AIzaSyAhIB4eW8AD7cVw_otGoKuSEhGIo1wXoTk",
+authDomain:"teambet-fb537.firebaseapp.com",
+databaseURL:"https://teambet-fb537-default-rtdb.firebaseio.com",
+projectId:"teambet-fb537",
+storageBucket:"teambet-fb537.firebasestorage.app",
+messagingSenderId:"20120888348",
+appId:"1:20120888348:web:8157771291b6e13f102bd9"
+};
+
+const app=getApps().length?getApps()[0]:initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getDatabase(app);
+
+let adminReady=false;
+let matchData={};
+let editingId=null;
+
+const matchRef=ref(db,"matches");
+
+onAuthStateChanged(auth,user=>{
+if(!user){
+document.getElementById("matchesList").textContent="Please login as admin.";
+return;
+}
+
+onValue(ref(db,"admin/"+user.uid),snapshot=>{
+adminReady=snapshot.val()===true;
+
+if(!adminReady){
+document.getElementById("matchesList").textContent="Admin permission required.";
+return;
+}
+
+loadMatches();
+});
+});
+
+function loadMatches(){
+onValue(matchRef,snapshot=>{
+matchData=snapshot.val()||{};
+renderMatches();
+updateMatchOptions();
+document.getElementById("totalMatches").textContent=Object.keys(matchData).length;
+document.getElementById("activeMatches").textContent=
+Object.values(matchData).filter(m=>m.status==="Live").length;
+},error=>{
+document.getElementById("matchesList").textContent=error.message;
+});
+}
+
+function renderMatches(){
+const list=document.getElementById("matchesList");
+list.innerHTML="";
+
+const entries=Object.entries(matchData);
+
+if(!entries.length){
+list.innerHTML="<p>No matches added yet.</p>";
+return;
+}
+
+entries.forEach(([id,m])=>{
+const card=document.createElement("div");
+card.className="match-card";
+
+const title=document.createElement("h3");
+title.textContent=m.name||"Match";
+card.appendChild(title);
+
+const details=[
+"Sport: "+(m.sport||"Cricket"),
+"Teams: "+(m.teamA||"Team A")+" vs "+(m.teamB||"Team B"),
+"Date: "+(m.date||"-")+" | Time: "+(m.time||"-"),
+"Status: "+(m.status||"Upcoming"),
+"Score: "+(m.scoreA||"0")+" - "+(m.scoreB||"0")
+];
+
+details.forEach(t=>{
+const p=document.createElement("p");
+p.textContent=t;
+card.appendChild(p);
+});
+
+const actions=document.createElement("div");
+actions.className="match-actions";
+
+const edit=document.createElement("button");
+edit.className="gold-btn";
+edit.textContent="Edit";
+edit.onclick=()=>editMatch(id);
+
+const del=document.createElement("button");
+del.className="red-btn";
+del.textContent="Delete";
+del.onclick=()=>deleteMatch(id);
+
+actions.append(edit,del);
+card.appendChild(actions);
+list.appendChild(card);
+});
+}
+
+function updateMatchOptions(){
+const select=document.getElementById("scoreMatch");
+const previous=select.value;
+select.innerHTML='<option value="">Select Match</option>';
+
+Object.entries(matchData).forEach(([id,m])=>{
+const option=document.createElement("option");
+option.value=id;
+option.textContent=m.name||"Match";
+select.appendChild(option);
+});
+
+if(matchData[previous])select.value=previous;
+}
+
+document.getElementById("matchForm").addEventListener("submit",async e=>{
+e.preventDefault();
+
+if(!adminReady)return alert("Admin permission required.");
+
+const data={
+name:document.getElementById("matchName").value.trim(),
+teamA:document.getElementById("teamA").value.trim(),
+teamB:document.getElementById("teamB").value.trim(),
+date:document.getElementById("matchDate").value,
+time:document.getElementById("matchTime").value,
+status:document.getElementById("matchStatus").value,
+sport:document.getElementById("matchSport").value,
+scoreA:"0",
+scoreB:"0",
+updatedAt:Date.now()
+};
+
+try{
+if(editingId){
+const old=matchData[editingId]||{};
+data.scoreA=old.scoreA||"0";
+data.scoreB=old.scoreB||"0";
+await update(ref(db,"matches/"+editingId),data);
+}else{
+data.createdAt=Date.now();
+await set(push(matchRef),data);
+}
+
+document.getElementById("matchForm").reset();
+editingId=null;
+document.getElementById("saveMatchBtn").textContent="Save Match";
+document.getElementById("cancelEdit").classList.add("hidden");
+document.getElementById("formMessage").textContent="Match saved successfully!";
+}catch(error){
+document.getElementById("formMessage").textContent=error.message;
+}
+});
+
+function editMatch(id){
+const m=matchData[id];
+if(!m)return;
+
+editingId=id;
+document.getElementById("matchName").value=m.name||"";
+document.getElementById("teamA").value=m.teamA||"";
+document.getElementById("teamB").value=m.teamB||"";
+document.getElementById("matchDate").value=m.date||"";
+document.getElementById("matchTime").value=m.time||"";
+document.getElementById("matchStatus").value=m.status||"Upcoming";
+document.getElementById("matchSport").value=m.sport||"Cricket";
+
+document.getElementById("saveMatchBtn").textContent="Update Match";
+document.getElementById("cancelEdit").classList.remove("hidden");
+document.getElementById("matchesPage").scrollIntoView();
+}
+
+document.getElementById("cancelEdit").onclick=()=>{
+editingId=null;
+document.getElementById("matchForm").reset();
+document.getElementById("saveMatchBtn").textContent="Save Match";
+document.getElementById("cancelEdit").classList.add("hidden");
+};
+
+window.updateScore=async()=>{
+if(!adminReady)return alert("Admin permission required.");
+
+const id=document.getElementById("scoreMatch").value;
+if(!id)return alert("Please select a match.");
+
+try{
+await update(ref(db,"matches/"+id),{
+scoreA:document.getElementById("scoreA").value.trim(),
+scoreB:document.getElementById("scoreB").value.trim(),
+updatedAt:Date.now()
+});
+document.getElementById("scoreMessage").textContent="Score updated!";
+}catch(error){
+document.getElementById("scoreMessage").textContent=error.message;
+}
+};
+
+async function deleteMatch(id){
+if(!adminReady)return;
+if(!confirm("Delete this match?"))return;
+
+try{
+await remove(ref(db,"matches/"+id));
+}catch(error){
+alert(error.message);
+}
+}
+
 </script>
 
 </body>
