@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin balance Manager</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#101827;
+  color:white;
+}
+header{
+  padding:22px;
+  background:#17243a;
+  border-bottom:1px solid #293952;
+}
+header h2{margin:0;color:#f5c542}
+.container{padding:18px;max-width:650px;margin:auto}
+.card{
+  background:#1b2940;
+  padding:20px;
+  border-radius:14px;
+  margin-bottom:18px;
+}
+input,button{
+  width:100%;
+  padding:13px;
+  margin-top:10px;
+  border-radius:8px;
+  border:0;
+  font-size:15px;
+}
+input{background:#101827;color:white;border:1px solid #40516b}
+button{
+  background:#f5c542;
+  color:#17243a;
+  font-weight:bold;
+  cursor:pointer;
+}
+.user{
+  padding:13px;
+  border-bottom:1px solid #40516b;
+}
+.muted{color:#aab7ca;font-size:13px}
+#status{margin-top:12px;color:#f5c542}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>🪙 Points Manager</h2>
+<p class="muted">balance Management</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h3>Find User</h3>
+<input id="uid" placeholder="Enter User UID">
+<button onclick="findUser()">Search User</button>
+<div id="result"></div>
+</div>
+
+<div class="card">
+<h3>transection History</h3>
+<div id="history">Search a user to view records.</div>
+</div>
+
+<div id="status"></div>
+
+</div>
+
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getDatabase, ref, get
+}
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyAhIB4eW8AD7cVw_otGoKuSEhGIo1wXoTk",
+  authDomain: "teambet-fb537.firebaseapp.com",
+  databaseURL: "https://teambet-fb537-default-rtdb.firebaseio.com",
+  projectId: "teambet-fb537",
+  storageBucket: "teambet-fb537.firebasestorage.app",
+  messagingSenderId: "20120888348",
+  appId: "1:20120888348:web:8157771291b6e13f102bd9",
+  measurementId: "G-QGG6FPG7Z8"
+};
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+window.findUser = async function(){
+ const uid = document.getElementById("uid").value.trim();
+ const result = document.getElementById("result");
+ const history = document.getElementById("history");
+
+ if(!uid){
+   result.innerHTML="Please enter UID";
+   return;
+ }
+
+ result.innerHTML="Loading...";
+
+ try{
+   const snapshot = await get(ref(db,"users/"+uid));
+
+   if(!snapshot.exists()){
+     result.innerHTML="User not found";
+     history.innerHTML="";
+     return;
+   }
+
+   const user = snapshot.val();
+
+   result.innerHTML = `
+    <div class="user">
+      <h3>${escapeHTML(user.name || "User")}</h3>
+      <p>UID: ${escapeHTML(uid)}</p>
+      <p>balance: ${Number(user.balance || 0)}</p>
+    </div>`;
+
+   const logs = await get(ref(db,"pointsHistory/"+uid));
+
+   if(logs.exists()){
+     history.innerHTML = Object.values(logs.val()).map(item =>
+       `<div class="user">
+       ${escapeHTML(item.note || "balance record")}
+       <p class="muted">${escapeHTML(item.date || "")}</p>
+       </div>`
+     ).join("");
+   }else{
+     history.innerHTML="No history available";
+   }
+
+ }catch(error){
+   result.innerHTML="Unable to load user.";
+   console.error(error);
+ }
+};
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g, c => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+ }[c]));
+}
+</script>
+
+</body>
+  </html>
+  
