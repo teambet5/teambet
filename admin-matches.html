@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Matches</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#101827;
+ color:white;
+ padding:18px;
+}
+.header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:22px;
+}
+h2{margin:0;color:#f5c542}
+.card{
+ background:#1c293b;
+ padding:18px;
+ border-radius:14px;
+ margin-bottom:18px;
+}
+input,select{
+ width:100%;
+ padding:13px;
+ margin:7px 0 13px;
+ border:1px solid #34445b;
+ border-radius:8px;
+ background:#101827;
+ color:white;
+}
+label{font-size:13px;color:#cbd5e1}
+button{
+ border:0;
+ padding:12px 15px;
+ border-radius:8px;
+ cursor:pointer;
+ font-weight:bold;
+}
+.add{background:#e9b83f;color:#111;width:100%}
+.edit{background:#2563eb;color:white}
+.delete{background:#dc2626;color:white}
+.match{
+ background:#253449;
+ padding:15px;
+ border-radius:12px;
+ margin-top:12px;
+}
+.match h3{margin:5px 0 12px}
+.small{font-size:12px;color:#aab8ca}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+ <h2>TEAMBET ADMIN</h2>
+ <span>🏏 Matches</span>
+</div>
+
+<div class="card">
+ <h3>Add New Match</h3>
+
+ <label>Team A</label>
+ <input id="teamA" placeholder="Enter Team A">
+
+ <label>Team B</label>
+ <input id="teamB" placeholder="Enter Team B">
+
+ <label>Match Date & Time</label>
+ <input type="datetime-local" id="matchTime">
+
+ <label>Match Status</label>
+ <select id="status">
+  <option value="Upcoming">Upcoming</option>
+  <option value="Live">Live</option>
+  <option value="Completed">Completed</option>
+ </select>
+
+ <label>Team A Score</label>
+ <input id="scoreA" placeholder="0">
+
+ <label>Team B Score</label>
+ <input id="scoreB" placeholder="0">
+
+ <label>Team A Virtual Points Odds</label>
+ <input id="oddsA" type="number" step="0.01" placeholder="1.50">
+
+ <label>Team B Virtual Points Odds</label>
+ <input id="oddsB" type="number" step="0.01" placeholder="2.00">
+
+ <button class="add" onclick="saveMatch()">SAVE MATCH</button>
+</div>
+
+<div class="card">
+ <h3>All Matches</h3>
+ <div id="matchList">Loading matches...</div>
+</div>
+
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+ getDatabase,ref,push,set,update,remove,onValue
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+import {
+ getAuth,onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+// APNA FIREBASE CONFIG YAHAN PASTE KAREIN
+const firebaseConfig = {
+ apiKey: "YOUR_API_KEY",
+ authDomain: "YOUR_PROJECT.firebaseapp.com",
+ databaseURL: "YOUR_DATABASE_URL",
+ projectId: "YOUR_PROJECT_ID",
+ storageBucket: "YOUR_PROJECT.appspot.com",
+ messagingSenderId: "YOUR_SENDER_ID",
+ appId: "YOUR_APP_ID"
+};
+
+const app=initializeApp(firebaseConfig);
+const db=getDatabase(app);
+const auth=getAuth(app);
+
+let adminOK=false;
+let editingId=null;
+
+onAuthStateChanged(auth,async(user)=>{
+ if(!user){
+  location.href="admin-login.html";
+  return;
+ }
+
+ onValue(ref(db,"admin/"+user.uid),(snap)=>{
+  adminOK=snap.val()===true;
+  if(!adminOK){
+   alert("Admin access denied");
+   location.href="index.html";
+  }else{
+   loadMatches();
+  }
+ });
+});
+
+function getData(){
+ return {
+  teamA:document.getElementById("teamA").value.trim(),
+  teamB:document.getElementById("teamB").value.trim(),
+  matchTime:document.getElementById("matchTime").value,
+  status:document.getElementById("status").value,
+  scoreA:document.getElementById("scoreA").value||"0",
+  scoreB:document.getElementById("scoreB").value||"0",
+  oddsA:Number(document.getElementById("oddsA").value),
+  oddsB:Number(document.getElementById("oddsB").value),
+  updatedAt:Date.now()
+ };
+}
+
+window.saveMatch=async()=>{
+ if(!adminOK)return alert("Admin access required");
+
+ const data=getData();
+
+ if(!data.teamA||!data.teamB||!data.matchTime){
+  alert("Please fill all required fields");
+  return;
+ }
+
+ if(data.oddsA<=0||data.oddsB<=0){
+  alert("Enter valid virtual points odds");
+  return;
+ }
+
+ try{
+  if(editingId){
+   await update(ref(db,"matches/"+editingId),data);
+   editingId=null;
+  }else{
+   const newRef=push(ref(db,"matches"));
+   await set(newRef,{
+    ...data,
+    createdAt:Date.now()
+   });
+  }
+
+  alert("Match saved successfully");
+  clearForm();
+ }catch(error){
+  alert(error.message);
+ }
+};
+
+function clearForm(){
+ ["teamA","teamB","matchTime","scoreA","scoreB","oddsA","oddsB"]
+ .forEach(id=>document.getElementById(id).value="");
+ document.getElementById("status").value="Upcoming";
+}
+
+function loadMatches(){
+ onValue(ref(db,"matches"),(snapshot)=>{
+  const list=document.getElementById("matchList");
+  list.innerHTML="";
+
+  if(!snapshot.exists()){
+   list.innerHTML="No matches available";
+   return;
+  }
+
+  snapshot.forEach(child=>{
+   const id=child.key;
+   const m=child.val();
+
+   const div=document.createElement("div");
+   div.className="match";
+
+   const title=document.createElement("h3");
+   title.textContent=(m.teamA||"Team A")+" vs "+(m.teamB||"Team B");
+
+   const info=document.createElement("p");
+   info.textContent="Status: "+m.status+" | Score: "+m.scoreA+" - "+m.scoreB;
+
+   const odds=document.createElement("p");
+   odds.textContent="Virtual Points Odds: "+m.oddsA+" / "+m.oddsB;
+
+   const date=document.createElement("p");
+   date.className="small";
+   date.textContent=m.matchTime||"";
+
+   const edit=document.createElement("button");
+   edit.className="edit";
+   edit.textContent="EDIT";
+   edit.onclick=()=>editMatch(id,m);
+
+   const del=document.createElement("button");
+   del.className="delete";
+   del.textContent="DELETE";
+   del.onclick=()=>deleteMatch(id);
+
+   div.append(title,info,odds,date,edit,del);
+   list.appendChild(div);
+  });
+ });
+}
+
+window.editMatch=(id,m)=>{
+ editingId=id;
+ ["teamA","teamB","matchTime","status","scoreA","scoreB","oddsA","oddsB"]
+ .forEach(key=>{
+  document.getElementById(key).value=m[key]??"";
+ });
+ window.scrollTo(0,0);
+};
+
+window.deleteMatch=async(id)=>{
+ if(!adminOK)return;
+ if(confirm("Delete this match?")){
+  await remove(ref(db,"matches/"+id));
+ }
+};
+</script>
+
+</body>
+  </html>
+   
