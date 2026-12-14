@@ -28,44 +28,62 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getDatabase(app);
 
-const message = document.getElementById("dashboardMessage");
-
-if (message) {
-  message.innerText = "Checking Admin Access...";
-}
-
 onAuthStateChanged(auth, async (user) => {
+
   if (!user) {
-  if (message) {
-    message.innerText = "No Firebase User Session Found";
-  }
-  return;
+    window.location.replace("admin.html");
+    return;
   }
 
   try {
+
+    // Verify Admin
     const adminCheck = await get(
       ref(db, "admin/" + user.uid)
     );
 
-    if (adminCheck.val() === true) {
-      if (message) {
-        message.innerText = "Welcome Admin!";
-      }
-
-      const email = document.getElementById("adminEmail");
-      if (email) email.innerText = user.email;
-    } else {
+    if (adminCheck.val() !== true) {
       await signOut(auth);
       window.location.replace("admin.html");
+      return;
     }
+
+    // Welcome Admin
+    const email = document.getElementById("adminEmail");
+    if (email) email.innerText = user.email;
+
+    // Get All Registered Users
+    const usersSnapshot = await get(ref(db, "users"));
+
+    const users = usersSnapshot.val() || {};
+
+    const totalUsers = Object.keys(users).length;
+
+    // Calculate Total Virtual Points
+    let totalPoints = 0;
+
+    Object.values(users).forEach(userData => {
+      totalPoints += Number(
+        userData.points ?? userData.balance ?? 0
+      );
+    });
+
+    // Update Dashboard
+    document.getElementById("totalUsers").innerText = totalUsers;
+
+    document.getElementById("totalPoints").innerText =
+      totalPoints.toLocaleString("en-IN");
+
+    console.log("Total Users:", totalUsers);
 
   } catch (error) {
+
     console.error("Dashboard Error:", error);
 
-    if (message) {
-      message.innerText = "Access Error: " + error.message;
-    }
+    document.getElementById("totalUsers").innerText = "Error";
+
   }
+
 });
 
 window.logoutAdmin = async function () {
