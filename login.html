@@ -2,83 +2,85 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TeamBet User Login</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #101827;
-      color: white;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-    }
-    .box {
-      background: #1e293b;
-      padding: 28px;
-      border-radius: 15px;
-      width: 85%;
-      max-width: 350px;
-      text-align: center;
-    }
-    input, button {
-      box-sizing: border-box;
-      width: 100%;
-      padding: 13px;
-      margin: 9px 0;
-      border: none;
-      border-radius: 7px;
-    }
-    button {
-      background: #eab308;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    p { color: #cbd5e1; }
-    a { color: #facc15; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TeamBet User Login</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: #101827;
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+.box {
+  background: #1e293b;
+  padding: 28px;
+  border-radius: 15px;
+  width: 85%;
+  max-width: 350px;
+  text-align: center;
+}
+input, button {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px;
+  margin: 9px 0;
+  border: none;
+  border-radius: 7px;
+}
+button {
+  background: #eab308;
+  font-weight: bold;
+  cursor: pointer;
+}
+p { color: #cbd5e1; }
+</style>
 </head>
 <body>
 
 <div class="box">
-  <h1>🏏 TeamBet</h1>
-  <p>User Login</p>
+<h1>🏏 TeamBet</h1>
+<p>User Login</p>
 
-  <input type="email" id="email" placeholder="Enter Email">
-  <input type="password" id="password" placeholder="Enter Password">
+<input type="email" id="email" placeholder="Enter Email">
+<input type="password" id="password" placeholder="Enter Password">
 
-  <button id="loginBtn">Login</button>
-  <button id="registerBtn">Create Account</button>
+<button id="loginBtn">Login</button>
+<button id="registerBtn">Create Account</button>
 
-  <p id="message"></p>
+<p id="message"></p>
 </div>
 
 <script type="module">
-import {
-  getDatabase,
-  ref,
-  set
-} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+import { initializeApp }
 from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 
 import {
-  getAuth,
-  signInWithEmailAndPassword,
-  createUserWithEmailAndPassword
+getAuth,
+signInWithEmailAndPassword,
+createUserWithEmailAndPassword
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
+import {
+getDatabase,
+ref,
+set
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
 const firebaseConfig = {
-  apiKey: "AIzaSyAhIB4eW8AD7cVw_otGoKuSEhGIo1wXoTk",
-  authDomain: "teambet-fb537.firebaseapp.com",
-  databaseURL: "https://teambet-fb537-default-rtdb.firebaseio.com",
-  projectId: "teambet-fb537",
-  storageBucket: "teambet-fb537.firebasestorage.app",
-  messagingSenderId: "20120888348",
-  appId: "1:20120888348:web:8157771291b6e13f102bd9",
-  measurementId: "G-QGG6FPG7Z8"
+apiKey: "AIzaSyAhIB4eW8AD7cVw_otGoKuSEhGIo1wXoTk",
+authDomain: "teambet-fb537.firebaseapp.com",
+databaseURL: "https://teambet-fb537-default-rtdb.firebaseio.com",
+projectId: "teambet-fb537",
+storageBucket: "teambet-fb537.firebasestorage.app",
+messagingSenderId: "20120888348",
+appId: "1:20120888348:web:8157771291b6e13f102bd9",
+measurementId: "G-QGG6FPG7Z8"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -90,42 +92,36 @@ const password = document.getElementById("password");
 const message = document.getElementById("message");
 
 document.getElementById("loginBtn").onclick = async () => {
-  try {
-    await signInWithEmailAndPassword(
-      auth, email.value, password.value
-    );
-    window.location.href = "user-dashboard.html";
-  } catch (error) {
-    message.innerText = error.message;
-  }
+try {
+await signInWithEmailAndPassword(auth,email.value,password.value);
+window.location.href = "user-dashboard.html";
+} catch(error) {
+message.innerText = error.message;
+}
 };
 
 document.getElementById("registerBtn").onclick = async () => {
-  try {
-    const result = await createUserWithEmailAndPassword(
-      auth,
-      email.value,
-      password.value
-    );
+try {
+const result = await createUserWithEmailAndPassword(
+auth,email.value,password.value
+);
 
-    const user = result.user;
+const user = result.user;
 
-    await set(ref(db, "users/" + user.uid), {
-      uid: user.uid,
-      email: user.email,
-      balance: 0
-    });
+await set(ref(db,"users/"+user.uid), {
+uid: user.uid,
+email: user.email,
+points: 0
+});
 
-    message.innerText = "Account Created Successfully!";
+message.innerText = "Account Created Successfully!";
+window.location.href = "user-dashboard.html";
 
-    window.location.href = "user-dashboard.html";
-
-  } catch (error) {
-    message.innerText = error.message;
-  }
+} catch(error) {
+message.innerText = error.message;
+}
 };
-</script>
 
+</script>
 </body>
-  </html>
-  
+</html>
