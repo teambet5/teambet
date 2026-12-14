@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TeamBet - Registered Users</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#080d18;color:white;
+  font-family:Arial,sans-serif;padding:18px;
+}
+header{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:10px;margin-bottom:25px;
+}
+.logo{color:#e9bd55;font-size:22px;font-weight:bold}
+.back{
+  background:#273349;color:white;border:0;
+  padding:10px 15px;border-radius:7px;
+  cursor:pointer;
+}
+h1{color:#f2d17b;font-size:24px;margin-bottom:8px}
+.sub{color:#94a3b8;font-size:13px;margin-bottom:22px}
+.summary{
+  background:#142238;border:1px solid #344052;
+  border-radius:12px;padding:20px;margin-bottom:20px;
+}
+.summary h2{color:#eac15b;font-size:30px;margin-top:10px}
+.summary p{color:#a4afbf;font-size:13px}
+.toolbar{
+  display:flex;gap:10px;margin-bottom:16px;
+}
+input{
+  flex:1;min-width:0;padding:13px;
+  border:1px solid #344052;border-radius:8px;
+  background:#101827;color:white;
+}
+.refresh{
+  background:#c49a3a;color:#101827;
+  border:0;padding:12px 16px;
+  border-radius:8px;font-weight:bold;
+}
+.table-box{
+  overflow-x:auto;background:#101827;
+  border:1px solid #344052;border-radius:10px;
+}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{
+  padding:15px 12px;text-align:left;
+  border-bottom:1px solid #273349;font-size:13px;
+}
+th{color:#e9bd55;background:#182338}
+td{color:#dbe4f0}
+.status{color:#45d69a;font-weight:bold}
+#message{color:#94a3b8;padding:20px;text-align:center}
+footer{text-align:center;color:#64748b;margin-top:25px;font-size:12px}
+@media(max-width:500px){
+  body{padding:12px}
+  h1{font-size:21px}
+  .toolbar{flex-wrap:wrap}
+  .refresh{flex:1}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🏏 TeamBet</div>
+  <button class="back" onclick="location.href='dashboard.html'">
+    ← Dashboard
+  </button>
+</header>
+
+<h1>👥 Registered Users</h1>
+<p class="sub">Manage and view all registered accounts</p>
+
+<div class="summary">
+  <p>TOTAL REGISTERED USERS</p>
+  <h2 id="userCount">--</h2>
+  <p>Firebase registered user records</p>
+</div>
+
+<div class="toolbar">
+  <input id="searchUser" placeholder="Search name, email or UID...">
+  <button class="refresh" id="refreshBtn">↻ Refresh</button>
+</div>
+
+<div class="table-box">
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Name</th>
+<th>Email</th>
+<th>UID</th>
+<th>Virtual Points</th>
+<th>Status</th>
+<th>Joined</th>
+</tr>
+</thead>
+<tbody id="usersTable"></tbody>
+</table>
+<div id="message">Loading users...</div>
+</div>
+
+<footer>TeamBet Admin Panel © 2026</footer>
+
+<script type="module" src="users.js"></script>
+</body>
+  </html>
+  
