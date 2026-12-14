@@ -213,9 +213,9 @@ button {
   <h2 id="userEmail">Loading...</h2>
 
   <div class="wallet">
-    <h2>MY VIRTUAL WALLET</h2>
+    <h2>MY WALLET</h2>
     <div class="balance" id="points">Loading...</div>
-    <p class="small">Your non-redeemable game points</p>
+    <p class="small">Your redeemable real balance</p>
   </div>
 
   <div class="section-title">
@@ -230,8 +230,8 @@ button {
     </div>
 
     <div class="stat-card">
-      <h3>MY POINTS</h3>
-      <p id="statPoints">0</p>
+      <h3>MY balance</h3>
+      <p id="statbalance">0</p>
     </div>
 
   </div>
@@ -374,18 +374,18 @@ onAuthStateChanged(auth, (user) => {
      if(snapshot.exists()) {
 
        const data = snapshot.val();
-       const total = Number(data.points) || 0;
+       const total = Number(data.balance) || 0;
 
-       document.getElementById("points").innerText =
+       document.getElementById("balance").innerText =
        total.toLocaleString("en-IN");
 
-       document.getElementById("statPoints").innerText =
+       document.getElementById("statbalance").innerText =
        total.toLocaleString("en-IN");
 
      }
 
    }, (error) => {
-     document.getElementById("points").innerText =
+     document.getElementById("balance").innerText =
      "Unavailable";
      console.error(error);
    });
