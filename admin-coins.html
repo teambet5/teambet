@@ -117,6 +117,13 @@ window.findUser = async function(){
      history.innerHTML="";
      return;
    }
+   const balanceSnap = await get(
+  ref(db, "users/" + uid + "/Wallet/Balance")
+);
+
+const balance = balanceSnap.exists()
+  ? balanceSnap.val()
+  : 0;
 
    const user = snapshot.val();
 
