@@ -169,7 +169,7 @@ function showDetails(user) {
     ["Name", user.name || user.fullName || user.username || user.displayName || "Not Available"],
     ["Email", user.email || user.userEmail || "Not Available"],
     ["Firebase UID", user.uid],
-    ["Virtual Points", Number(user.points ?? user.balance ?? 0).toLocaleString("en-IN")],
+    ["Total balance", Number(user.points ?? user.balance ?? 0).toLocaleString("en-IN")],
     ["Registration Date", user.createdAt || user.created_at || user.joinedAt || user.registrationDate || "Not Available"]
   ];
 
