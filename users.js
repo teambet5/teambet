@@ -83,6 +83,7 @@ async function loadUsers() {
   }
 }
 
+
 function renderUsers(users) {
 
   table.replaceChildren();
@@ -97,15 +98,12 @@ function renderUsers(users) {
   users.forEach((user, index) => {
 
     const name =
-      user.name ||
-      user.fullName ||
-      user.username ||
-      user.displayName ||
+      user.name || user.fullName ||
+      user.username || user.displayName ||
       "Not Available";
 
     const email =
-      user.email ||
-      user.userEmail ||
+      user.email || user.userEmail ||
       "Not Available";
 
     const balance = Number(
@@ -113,17 +111,13 @@ function renderUsers(users) {
     );
 
     const joined =
-      user.createdAt ||
-      user.created_at ||
-      user.joinedAt ||
-      user.registrationDate ||
-      "";
+      user.createdAt || user.created_at ||
+      user.joinedAt || user.registrationDate || "";
 
     let dateText = "Not Available";
 
     if (joined) {
       const date = new Date(joined);
-
       if (!isNaN(date.getTime())) {
         dateText = date.toLocaleDateString("en-IN");
       }
@@ -144,16 +138,68 @@ function renderUsers(users) {
     values.forEach((value, i) => {
       const cell = document.createElement("td");
       cell.textContent = value;
-
       if (i === 5) cell.className = "status";
-
       row.appendChild(cell);
     });
+
+    const actionCell = document.createElement("td");
+    const viewBtn = document.createElement("button");
+
+    viewBtn.textContent = "View Details";
+    viewBtn.style.cssText =
+      "background:#c49a3a;color:#101827;padding:9px;border:0;border-radius:6px;cursor:pointer;white-space:nowrap;font-weight:bold";
+
+    viewBtn.addEventListener("click", () => {
+      showDetails(user);
+    });
+
+    actionCell.appendChild(viewBtn);
+    row.appendChild(actionCell);
 
     table.appendChild(row);
   });
 }
 
+function showDetails(user) {
+
+  const content = document.getElementById("detailsContent");
+  content.replaceChildren();
+
+  const fields = [
+    ["Name", user.name || user.fullName || user.username || user.displayName || "Not Available"],
+    ["Email", user.email || user.userEmail || "Not Available"],
+    ["Firebase UID", user.uid],
+    ["Virtual Points", Number(user.points ?? user.balance ?? 0).toLocaleString("en-IN")],
+    ["Registration Date", user.createdAt || user.created_at || user.joinedAt || user.registrationDate || "Not Available"]
+  ];
+
+  fields.forEach(([label, value]) => {
+
+    const item = document.createElement("div");
+
+    item.style.cssText =
+      "padding:12px 0;border-bottom:1px solid #344052;overflow-wrap:anywhere";
+
+    const heading = document.createElement("div");
+    heading.textContent = label;
+    heading.style.cssText =
+      "color:#e9bd55;font-size:12px;margin-bottom:6px";
+
+    const detail = document.createElement("div");
+    detail.textContent = String(value);
+    detail.style.cssText = "font-size:14px;color:white";
+
+    item.append(heading, detail);
+    content.appendChild(item);
+  });
+
+  document.getElementById("detailsModal").style.display = "flex";
+}
+
+window.closeDetails = function() {
+  document.getElementById("detailsModal").style.display = "none";
+};
+                                     
 search.addEventListener("input", () => {
 
   const query = search.value.toLowerCase().trim();
