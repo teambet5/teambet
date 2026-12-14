@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TeamBet User Login</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #101827;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .box {
+      background: #1e293b;
+      padding: 28px;
+      border-radius: 15px;
+      width: 85%;
+      max-width: 350px;
+      text-align: center;
+    }
+    input, button {
+      box-sizing: border-box;
+      width: 100%;
+      padding: 13px;
+      margin: 9px 0;
+      border: none;
+      border-radius: 7px;
+    }
+    button {
+      background: #eab308;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    p { color: #cbd5e1; }
+    a { color: #facc15; }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h1>🏏 TeamBet</h1>
+  <p>User Login</p>
+
+  <input type="email" id="email" placeholder="Enter Email">
+  <input type="password" id="password" placeholder="Enter Password">
+
+  <button id="loginBtn">Login</button>
+  <button id="registerBtn">Create Account</button>
+
+  <p id="message"></p>
+</div>
+
+<script type="module">
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAhIB4eW8AD7cVw_otGoKuSEhGIo1wXoTk",
+  authDomain: "teambet-fb537.firebaseapp.com",
+  databaseURL: "https://teambet-fb537-default-rtdb.firebaseio.com",
+  projectId: "teambet-fb537",
+  storageBucket: "teambet-fb537.firebasestorage.app",
+  messagingSenderId: "20120888348",
+  appId: "1:20120888348:web:8157771291b6e13f102bd9",
+  measurementId: "G-QGG6FPG7Z8"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const message = document.getElementById("message");
+
+document.getElementById("loginBtn").onclick = async () => {
+  try {
+    await signInWithEmailAndPassword(
+      auth, email.value, password.value
+    );
+    window.location.href = "user-dashboard.html";
+  } catch (error) {
+    message.innerText = error.message;
+  }
+};
+
+document.getElementById("registerBtn").onclick = async () => {
+  try {
+    await createUserWithEmailAndPassword(
+      auth, email.value, password.value
+    );
+    message.innerText = "Account Created Successfully!";
+    window.location.href = "user-dashboard.html";
+  } catch (error) {
+    message.innerText = error.message;
+  }
+};
+</script>
+
+</body>
+  </html>
+  
