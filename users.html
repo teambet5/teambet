@@ -107,6 +107,32 @@ footer{text-align:center;color:#64748b;margin-top:25px;font-size:12px}
 <div id="message">Loading users...</div>
 </div>
 
+<div id="detailsModal" style="
+display:none;position:fixed;inset:0;
+background:#000c;z-index:100;
+justify-content:center;align-items:center;padding:15px;">
+
+  <div style="
+  background:#142238;border:1px solid #c49a3a;
+  border-radius:14px;padding:22px;
+  width:100%;max-width:400px;max-height:85vh;overflow:auto;">
+
+    <h2 style="color:#e9bd55;margin-bottom:18px">
+      👤 User Details
+    </h2>
+
+    <div id="detailsContent"></div>
+
+    <button onclick="closeDetails()" style="
+    width:100%;padding:12px;margin-top:20px;
+    background:#c49a3a;border:0;border-radius:7px;
+    font-weight:bold;">
+      Close
+    </button>
+
+  </div>
+</div>
+  
 <footer>TeamBet Admin Panel © 2026</footer>
 
 <script type="module" src="users.js"></script>
