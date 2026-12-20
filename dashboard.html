@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TeamBet Admin Dashboard</title>
+
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Arial;background:#080d18;color:white}
@@ -14,7 +15,7 @@ header{height:65px;background:#101827;border-bottom:1px solid #b18b35;display:fl
 .layout{display:flex;min-height:calc(100vh - 65px)}
 .sidebar{width:220px;background:#101827;border-right:1px solid #273349;padding:18px 10px}
 .sidebar h4{color:#8995a8;font-size:11px;margin:10px 12px 18px}
-.nav-item{padding:14px;margin-bottom:7px;border-radius:9px;cursor:pointer;color:#cbd5e1;font-size:14px}
+.nav-item{display:block;padding:14px;margin-bottom:7px;border-radius:9px;cursor:pointer;color:#cbd5e1;font-size:14px;text-decoration:none}
 .nav-item:hover,.nav-item.active{background:#292719;color:#edc45f;border-left:3px solid #edc45f}
 .main{flex:1;padding:22px;min-width:0}
 .welcome{margin-bottom:22px}
@@ -27,7 +28,7 @@ header{height:65px;background:#101827;border-bottom:1px solid #b18b35;display:fl
 .card p{color:#a4afbf;font-size:12px}
 .section-title{color:#f0cf78;margin:27px 0 14px;font-size:18px}
 .management{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.menu-card{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid #303d50;background:#131f32;border-radius:12px;cursor:pointer}
+.menu-card{display:flex;align-items:center;gap:14px;padding:18px;border:1px solid #303d50;background:#131f32;border-radius:12px;cursor:pointer;text-decoration:none;color:white}
 .menu-card:hover{border-color:#d6ad4d}
 .menu-card .icon{font-size:27px}
 .menu-card h3{font-size:14px;margin-bottom:6px}
@@ -68,6 +69,7 @@ footer{text-align:center;color:#64748b;margin-top:25px;font-size:11px}
 .chat-send{display:flex;gap:8px;padding:11px;border-top:1px solid #344052}
 .chat-send input{flex:1;min-width:0;background:#080d18;color:white;border:1px solid #39465b;border-radius:8px;padding:12px}
 .empty-chat{color:#94a3b8;text-align:center;padding:30px 10px;font-size:13px}
+
 @media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:600px){
 .sidebar{width:62px;padding:12px 6px}
@@ -83,6 +85,7 @@ footer{text-align:center;color:#64748b;margin-top:25px;font-size:11px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -91,20 +94,34 @@ footer{text-align:center;color:#64748b;margin-top:25px;font-size:11px}
 </header>
 
 <div class="layout">
+
 <aside class="sidebar">
 <h4>MAIN MENU</h4>
+
 <div class="nav-item active" onclick="showPage('dashboard',this)">🏠 <span class="nav-text">Dashboard</span></div>
+
 <div class="nav-item" onclick="go('users')">👥 <span class="nav-text">Users</span></div>
+
 <div class="nav-item" onclick="showPage('matches',this)">🏏 <span class="nav-text">Matches</span></div>
+
 <div class="nav-item" onclick="go('transactions')">📜 <span class="nav-text">Transactions</span></div>
+
 <div class="nav-item" onclick="showPage('support',this)">🎧 <span class="nav-text">Support Team</span></div>
+
+<!-- NEW SERVICE ORDERS LINK -->
+<a class="nav-item" href="admin-payments.html">
+💳 <span class="nav-text">Service Orders</span>
+</a>
+
 <div class="nav-item" onclick="go('settings')">⚙️ <span class="nav-text">Settings</span></div>
+
 <div class="nav-item" onclick="go('profile')">👤 <span class="nav-text">Profile</span></div>
 </aside>
 
 <main class="main">
 
 <section id="dashboardPage">
+
 <div class="welcome">
 <h1>Dashboard Overview</h1>
 <p>Welcome back, Administrator 👋</p>
@@ -118,13 +135,48 @@ footer{text-align:center;color:#64748b;margin-top:25px;font-size:11px}
 </div>
 
 <h2 class="section-title">⚙️ Management Center</h2>
+
 <div class="management">
-<div class="menu-card" onclick="go('users')"><div class="icon">👥</div><div><h3>Manage Users</h3><p>View user accounts</p></div></div>
-<div class="menu-card" onclick="showPage('matches')"><div class="icon">🏏</div><div><h3>Manage Matches</h3><p>Manage sports matches</p></div></div>
-<div class="menu-card" onclick="go('transactions')"><div class="icon">📜</div><div><h3>Transaction History</h3><p>Virtual points history</p></div></div>
-<div class="menu-card" onclick="showPage('support')"><div class="icon">🎧</div><div><h3>Support Management</h3><p>View user messages and reply</p></div></div>
-<div class="menu-card" onclick="go('settings')"><div class="icon">⚙️</div><div><h3>Settings</h3><p>Dashboard settings</p></div></div>
-<div class="menu-card" onclick="go('profile')"><div class="icon">👤</div><div><h3>Admin Profile</h3><p>Administrator information</p></div></div>
+
+<div class="menu-card" onclick="go('users')">
+<div class="icon">👥</div>
+<div><h3>Manage Users</h3><p>View user accounts</p></div>
+</div>
+
+<div class="menu-card" onclick="showPage('matches')">
+<div class="icon">🏏</div>
+<div><h3>Manage Matches</h3><p>Manage sports matches</p></div>
+</div>
+
+<div class="menu-card" onclick="go('transactions')">
+<div class="icon">📜</div>
+<div><h3>Transaction History</h3><p>Virtual points history</p></div>
+</div>
+
+<div class="menu-card" onclick="showPage('support')">
+<div class="icon">🎧</div>
+<div><h3>Support Management</h3><p>View user messages and reply</p></div>
+</div>
+
+<!-- NEW SERVICE ORDERS CARD -->
+<a class="menu-card" href="admin-payments.html">
+<div class="icon">💳</div>
+<div>
+<h3>Service Orders</h3>
+<p>View and manage online service demo orders</p>
+</div>
+</a>
+
+<div class="menu-card" onclick="go('settings')">
+<div class="icon">⚙️</div>
+<div><h3>Settings</h3><p>Dashboard settings</p></div>
+</div>
+
+<div class="menu-card" onclick="go('profile')">
+<div class="icon">👤</div>
+<div><h3>Admin Profile</h3><p>Administrator information</p></div>
+</div>
+
 </div>
 
 <div class="quick">
@@ -132,24 +184,52 @@ footer{text-align:center;color:#64748b;margin-top:25px;font-size:11px}
 <p>Manage users, sports matches and support messages.</p>
 <p>Virtual points only • No real-money transactions</p>
 </div>
+
 <button class="logout" onclick="logoutAdmin()">↪ Logout Admin</button>
 </section>
 
 <section id="matchesPage" class="hidden">
-<div class="welcome"><h1>🏏 Admin Matches</h1><p>Manage sports match information.</p></div>
+
+<div class="welcome">
+<h1>🏏 Admin Matches</h1>
+<p>Manage sports match information.</p>
+</div>
 
 <div class="panel">
 <h3>➕ Add New Match</h3>
+
 <form id="matchForm">
-<div class="field"><label>Match Name</label><input id="matchName" placeholder="India vs Australia" required></div>
+
+<div class="field">
+<label>Match Name</label>
+<input id="matchName" placeholder="India vs Australia" required>
+</div>
+
 <div class="match-grid">
 <div class="field"><label>Team A</label><input id="teamA" required></div>
 <div class="field"><label>Team B</label><input id="teamB" required></div>
 <div class="field"><label>Match Date</label><input id="matchDate" type="date" required></div>
 <div class="field"><label>Match Time</label><input id="matchTime" type="time" required></div>
-<div class="field"><label>Status</label><select id="matchStatus"><option>Upcoming</option><option>Live</option><option>Completed</option></select></div>
-<div class="field"><label>Sport</label><select id="matchSport"><option>Cricket</option><option>Football</option><option>Other</option></select></div>
+
+<div class="field">
+<label>Status</label>
+<select id="matchStatus">
+<option>Upcoming</option>
+<option>Live</option>
+<option>Completed</option>
+</select>
 </div>
+
+<div class="field">
+<label>Sport</label>
+<select id="matchSport">
+<option>Cricket</option>
+<option>Football</option>
+<option>Other</option>
+</select>
+</div>
+</div>
+
 <button class="gold-btn" type="submit" id="saveMatchBtn">Save Match</button>
 <button class="red-btn hidden" type="button" id="cancelEdit">Cancel Edit</button>
 <p id="formMessage" class="message"></p>
@@ -158,41 +238,61 @@ footer{text-align:center;color:#64748b;margin-top:25px;font-size:11px}
 
 <div class="panel">
 <h3>📊 Update Match Score</h3>
-<div class="field"><label>Select Match</label><select id="scoreMatch"><option value="">Select Match</option></select></div>
+<div class="field">
+<label>Select Match</label>
+<select id="scoreMatch"><option value="">Select Match</option></select>
+</div>
+
 <div class="match-grid">
 <div class="field"><label>Team A Score</label><input id="scoreA" placeholder="120/3"></div>
 <div class="field"><label>Team B Score</label><input id="scoreB" placeholder="90/2"></div>
 </div>
+
 <button class="gold-btn" onclick="updateScore()">Update Score</button>
 <p id="scoreMessage" class="message"></p>
 </div>
-<div class="panel"><h3>🏆 All Matches</h3><div id="matchesList">Loading matches...</div></div>
+
+<div class="panel">
+<h3>🏆 All Matches</h3>
+<div id="matchesList">Loading matches...</div>
+</div>
+
 <button class="logout" onclick="logoutAdmin()">↪ Logout Admin</button>
 </section>
 
 <section id="supportPage" class="hidden">
+
 <div class="welcome">
 <h1>🎧 Support Team</h1>
 <p>Reply to user messages in real time.</p>
 </div>
+
 <div class="support-layout">
+
 <div class="support-users">
 <h3>Users Messages</h3>
 <div id="supportUsers"><p class="empty-chat">Loading users...</p></div>
 </div>
+
 <div class="chat-window">
 <div class="chat-heading" id="chatHeading">Select a user to open chat</div>
-<div class="chat-messages" id="chatMessages"><div class="empty-chat">Select a user from the list.</div></div>
+<div class="chat-messages" id="chatMessages">
+<div class="empty-chat">Select a user from the list.</div>
+</div>
+
 <form class="chat-send" id="adminReplyForm">
 <input id="adminReplyInput" placeholder="Write your reply..." autocomplete="off" disabled>
 <button class="gold-btn" id="adminSendBtn" type="submit" disabled>Send</button>
 </form>
 </div>
+
 </div>
+
 <button class="logout" onclick="logoutAdmin()">↪ Logout Admin</button>
 </section>
 
 <footer>TeamBet Admin Panel © 2026</footer>
+
 </main>
 </div>
 
@@ -200,28 +300,55 @@ footer{text-align:center;color:#64748b;margin-top:25px;font-size:11px}
 
 <script>
 function go(page){
-const pages={users:'users.html',transactions:'transactions.html',settings:'settings.html',profile:'profile.html'};
+const pages={
+users:'users.html',
+transactions:'transactions.html',
+settings:'settings.html',
+profile:'profile.html'
+};
 if(pages[page])location.href=pages[page];
 }
+
 function showPage(page,btn){
-['dashboardPage','matchesPage','supportPage'].forEach(id=>document.getElementById(id).classList.add('hidden'));
-const id={dashboard:'dashboardPage',matches:'matchesPage',support:'supportPage'}[page];
+['dashboardPage','matchesPage','supportPage'].forEach(id=>
+document.getElementById(id).classList.add('hidden')
+);
+
+const id={
+dashboard:'dashboardPage',
+matches:'matchesPage',
+support:'supportPage'
+}[page];
+
 if(id)document.getElementById(id).classList.remove('hidden');
-document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));
+
+document.querySelectorAll('.sidebar .nav-item').forEach(x=>x.classList.remove('active'));
+
 if(btn)btn.classList.add('active');
-else document.querySelectorAll('.nav-item').forEach(x=>{
-if(x.textContent.includes(page==='matches'?'Matches':page==='support'?'Support Team':'Dashboard'))x.classList.add('active');
+else{
+document.querySelectorAll('.sidebar .nav-item').forEach(x=>{
+if(x.textContent.includes(page==='matches'?'Matches':page==='support'?'Support Team':'Dashboard'))
+x.classList.add('active');
 });
+}
 }
 </script>
 
 <script type="module">
-import {getApps,initializeApp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-import {getAuth,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-import {getDatabase,ref,push,set,update,remove,onValue} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+import {getApps,initializeApp}
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+
+import {
+getAuth,onAuthStateChanged,signOut
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+import {
+getDatabase,ref,push,set,update,remove,onValue
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 
 const firebaseConfig={
-apiKey:"AIzaSyAhIB4eW8AD7cVw_otGoKuSEHhGIo1wXoTk",
+apiKey:"AIzaSyAhIB4eW8AD7cVw_otGoKuSEhGIo1wXoTk",
 authDomain:"teambet-fb537.firebaseapp.com",
 databaseURL:"https://teambet-fb537-default-rtdb.firebaseio.com",
 projectId:"teambet-fb537",
@@ -234,7 +361,10 @@ const app=getApps().length?getApps()[0]:initializeApp(firebaseConfig);
 const auth=getAuth(app);
 const db=getDatabase(app);
 
-let adminReady=false,matchData={},editingId=null,selectedUid=null;
+let adminReady=false;
+let matchData={};
+let editingId=null;
+let selectedUid=null;
 let currentMessagesRef=null;
 let messagesHandler=null;
 
@@ -244,140 +374,266 @@ document.getElementById("matchesList").textContent="Please login as admin.";
 document.getElementById("supportUsers").textContent="Please login as admin.";
 return;
 }
+
 onValue(ref(db,"admin/"+user.uid),snapshot=>{
 adminReady=snapshot.val()===true;
+
 if(!adminReady){
 document.getElementById("matchesList").textContent="Admin permission required.";
 document.getElementById("supportUsers").textContent="Admin permission required.";
 return;
 }
+
 loadMatches();
 loadSupportUsers();
 });
 });
 
 window.logoutAdmin=async()=>{
-try{await signOut(auth);location.href="admin.html";}
-catch(e){alert(e.message);}
+try{
+await signOut(auth);
+location.href="admin.html";
+}catch(e){alert(e.message);}
 };
 
 /* MATCHES */
+
 function loadMatches(){
 onValue(ref(db,"matches"),snapshot=>{
 matchData=snapshot.val()||{};
 renderMatches();
 updateMatchOptions();
+
 document.getElementById("totalMatches").textContent=Object.keys(matchData).length;
-document.getElementById("activeMatches").textContent=Object.values(matchData).filter(m=>m.status==="Live").length;
-},error=>document.getElementById("matchesList").textContent=error.message);
+
+document.getElementById("activeMatches").textContent=
+Object.values(matchData).filter(m=>m.status==="Live").length;
+
+},error=>{
+document.getElementById("matchesList").textContent=error.message;
+});
 }
 
 function renderMatches(){
 const list=document.getElementById("matchesList");
 list.innerHTML="";
+
 const entries=Object.entries(matchData);
-if(!entries.length){list.textContent="No matches added yet.";return;}
+
+if(!entries.length){
+list.textContent="No matches added yet.";
+return;
+}
+
 entries.forEach(([id,m])=>{
-const card=document.createElement("div");card.className="match-card";
-const h=document.createElement("h3");h.textContent=m.name||"Match";card.appendChild(h);
+const card=document.createElement("div");
+card.className="match-card";
+
+const h=document.createElement("h3");
+h.textContent=m.name||"Match";
+card.appendChild(h);
+
 [
 "Sport: "+(m.sport||"Cricket"),
 "Teams: "+(m.teamA||"Team A")+" vs "+(m.teamB||"Team B"),
 "Date: "+(m.date||"-")+" | Time: "+(m.time||"-"),
 "Status: "+(m.status||"Upcoming"),
 "Score: "+(m.scoreA||"0")+" - "+(m.scoreB||"0")
-].forEach(t=>{const p=document.createElement("p");p.textContent=t;card.appendChild(p);});
-const actions=document.createElement("div");actions.className="match-actions";
-const edit=document.createElement("button");edit.className="gold-btn";edit.textContent="Edit";edit.onclick=()=>editMatch(id);
-const del=document.createElement("button");del.className="red-btn";del.textContent="Delete";del.onclick=()=>deleteMatch(id);
-actions.append(edit,del);card.appendChild(actions);list.appendChild(card);
+].forEach(t=>{
+const p=document.createElement("p");
+p.textContent=t;
+card.appendChild(p);
+});
+
+const actions=document.createElement("div");
+actions.className="match-actions";
+
+const edit=document.createElement("button");
+edit.className="gold-btn";
+edit.textContent="Edit";
+edit.onclick=()=>editMatch(id);
+
+const del=document.createElement("button");
+del.className="red-btn";
+del.textContent="Delete";
+del.onclick=()=>deleteMatch(id);
+
+actions.append(edit,del);
+card.appendChild(actions);
+list.appendChild(card);
 });
 }
 
 function updateMatchOptions(){
-const select=document.getElementById("scoreMatch"),previous=select.value;
+const select=document.getElementById("scoreMatch");
+const previous=select.value;
+
 select.innerHTML='<option value="">Select Match</option>';
-Object.entries(matchData).forEach(([id,m])=>{const o=document.createElement("option");o.value=id;o.textContent=m.name||"Match";select.appendChild(o);});
+
+Object.entries(matchData).forEach(([id,m])=>{
+const o=document.createElement("option");
+o.value=id;
+o.textContent=m.name||"Match";
+select.appendChild(o);
+});
+
 if(matchData[previous])select.value=previous;
 }
 
 document.getElementById("matchForm").addEventListener("submit",async e=>{
 e.preventDefault();
+
 if(!adminReady)return alert("Admin permission required.");
+
 const data={
-name:matchName.value.trim(),teamA:teamA.value.trim(),teamB:teamB.value.trim(),
-date:matchDate.value,time:matchTime.value,status:matchStatus.value,sport:matchSport.value,
-scoreA:"0",scoreB:"0",updatedAt:Date.now()
+name:document.getElementById("matchName").value.trim(),
+teamA:document.getElementById("teamA").value.trim(),
+teamB:document.getElementById("teamB").value.trim(),
+date:document.getElementById("matchDate").value,
+time:document.getElementById("matchTime").value,
+status:document.getElementById("matchStatus").value,
+sport:document.getElementById("matchSport").value,
+scoreA:"0",
+scoreB:"0",
+updatedAt:Date.now()
 };
+
 try{
+
 if(editingId){
 data.scoreA=matchData[editingId]?.scoreA||"0";
 data.scoreB=matchData[editingId]?.scoreB||"0";
+
 await update(ref(db,"matches/"+editingId),data);
+
 }else{
-data.createdAt=Date.now();await set(push(ref(db,"matches")),data);
+
+data.createdAt=Date.now();
+await set(push(ref(db,"matches")),data);
+
 }
-e.target.reset();editingId=null;
-saveMatchBtn.textContent="Save Match";cancelEdit.classList.add("hidden");
-formMessage.textContent="Match saved successfully!";
-}catch(error){formMessage.textContent=error.message;}
+
+e.target.reset();
+editingId=null;
+
+document.getElementById("saveMatchBtn").textContent="Save Match";
+document.getElementById("cancelEdit").classList.add("hidden");
+document.getElementById("formMessage").textContent="Match saved successfully!";
+
+}catch(error){
+document.getElementById("formMessage").textContent=error.message;
+}
 });
 
 function editMatch(id){
-const m=matchData[id];if(!m)return;
+const m=matchData[id];
+if(!m)return;
+
 editingId=id;
-matchName.value=m.name||"";teamA.value=m.teamA||"";teamB.value=m.teamB||"";
-matchDate.value=m.date||"";matchTime.value=m.time||"";
-matchStatus.value=m.status||"Upcoming";matchSport.value=m.sport||"Cricket";
-saveMatchBtn.textContent="Update Match";cancelEdit.classList.remove("hidden");
+
+document.getElementById("matchName").value=m.name||"";
+document.getElementById("teamA").value=m.teamA||"";
+document.getElementById("teamB").value=m.teamB||"";
+document.getElementById("matchDate").value=m.date||"";
+document.getElementById("matchTime").value=m.time||"";
+document.getElementById("matchStatus").value=m.status||"Upcoming";
+document.getElementById("matchSport").value=m.sport||"Cricket";
+
+document.getElementById("saveMatchBtn").textContent="Update Match";
+document.getElementById("cancelEdit").classList.remove("hidden");
+
 showPage("matches");
 }
-cancelEdit.onclick=()=>{
-editingId=null;matchForm.reset();saveMatchBtn.textContent="Save Match";cancelEdit.classList.add("hidden");
+
+document.getElementById("cancelEdit").onclick=()=>{
+editingId=null;
+document.getElementById("matchForm").reset();
+document.getElementById("saveMatchBtn").textContent="Save Match";
+document.getElementById("cancelEdit").classList.add("hidden");
 };
 
 window.updateScore=async()=>{
 if(!adminReady)return alert("Admin permission required.");
-const id=scoreMatch.value;if(!id)return alert("Please select a match.");
+
+const id=document.getElementById("scoreMatch").value;
+
+if(!id)return alert("Please select a match.");
+
 try{
-await update(ref(db,"matches/"+id),{scoreA:scoreA.value.trim(),scoreB:scoreB.value.trim(),updatedAt:Date.now()});
-scoreMessage.textContent="Score updated!";
-}catch(e){scoreMessage.textContent=e.message;}
+await update(ref(db,"matches/"+id),{
+scoreA:document.getElementById("scoreA").value.trim(),
+scoreB:document.getElementById("scoreB").value.trim(),
+updatedAt:Date.now()
+});
+
+document.getElementById("scoreMessage").textContent="Score updated!";
+
+}catch(e){
+document.getElementById("scoreMessage").textContent=e.message;
+}
 };
+
 async function deleteMatch(id){
 if(!adminReady||!confirm("Delete this match?"))return;
-try{await remove(ref(db,"matches/"+id));}catch(e){alert(e.message);}
+
+try{
+await remove(ref(db,"matches/"+id));
+}catch(e){alert(e.message);}
 }
 
 /* SUPPORT CHAT */
+
 function loadSupportUsers(){
+
 onValue(ref(db,"supportChats"),snapshot=>{
+
 const chats=snapshot.val()||{};
 const box=document.getElementById("supportUsers");
 box.innerHTML="";
+
 const users=Object.entries(chats);
-if(!users.length){box.innerHTML='<p class="empty-chat">No user messages yet.</p>';return;}
+
+if(!users.length){
+box.innerHTML='<p class="empty-chat">No user messages yet.</p>';
+return;
+}
+
 users.sort((a,b)=>{
 const latest=x=>Math.max(0,...Object.values(x.messages||{}).map(m=>Number(m.time)||0));
 return latest(b[1])-latest(a[1]);
 });
+
 users.forEach(([uid,chat])=>{
+
 const item=document.createElement("div");
+
 item.className="user-chat-item"+(uid===selectedUid?" active":"");
+
 const title=document.createElement("strong");
 title.textContent=chat.userName||("User "+uid.slice(0,10));
+
 const small=document.createElement("small");
 const msgs=Object.values(chat.messages||{});
-small.textContent=msgs.length?String(msgs[msgs.length-1]?.text||"Message").slice(0,55):"Open chat";
+
+small.textContent=msgs.length
+?String(msgs[msgs.length-1]?.text||"Message").slice(0,55)
+:"Open chat";
+
 item.append(title,small);
 item.onclick=()=>openSupportChat(uid,chat.userName||uid);
 box.appendChild(item);
+
 });
-},error=>{document.getElementById("supportUsers").textContent=error.message;});
+
+},error=>{
+document.getElementById("supportUsers").textContent=error.message;
+});
 }
 
 function openSupportChat(uid,name){
+
 selectedUid=uid;
+
 document.getElementById("chatHeading").textContent="Chat with "+name;
 document.getElementById("adminReplyInput").disabled=false;
 document.getElementById("adminSendBtn").disabled=false;
@@ -385,39 +641,5 @@ document.getElementById("adminSendBtn").disabled=false;
 if(currentMessagesRef&&messagesHandler){
 currentMessagesRef.off("value",messagesHandler);
 }
-currentMessagesRef=ref(db,"supportChats/"+uid+"/messages");
-messagesHandler=snapshot=>{
-const messages=snapshot.val()||{};
-const box=document.getElementById("chatMessages");
-box.innerHTML="";
-const entries=Object.entries(messages).sort((a,b)=>(a[1].time||0)-(b[1].time||0));
-if(!entries.length){box.innerHTML='<div class="empty-chat">No messages yet.</div>';return;}
-entries.forEach(([id,msg])=>{
-const bubble=document.createElement("div");
-bubble.className="chat-bubble "+(msg.sender==="admin"?"admin":"user");
-const content=document.createElement("div");content.textContent=msg.text||"";
-const time=document.createElement("small");
-time.textContent=(msg.sender==="admin"?"Admin":"User")+" • "+(msg.time?new Date(msg.time).toLocaleString():"");
-bubble.append(content,time);box.appendChild(bubble);
-});
-box.scrollTop=box.scrollHeight;
-};
-currentMessagesRef.on("value",messagesHandler,error=>{document.getElementById("chatMessages").textContent=error.message;});
-}
 
-document.getElementById("adminReplyForm").addEventListener("submit",async e=>{
-e.preventDefault();
-if(!adminReady)return alert("Admin permission required.");
-if(!selectedUid)return alert("Select a user first.");
-const input=document.getElementById("adminReplyInput");
-const message=input.value.trim();if(!message)return;
-try{
-await push(ref(db,"supportChats/"+selectedUid+"/messages"),{
-sender:"admin",text:message,time:Date.now()
-});
-input.value="";
-}catch(error){alert("Message not sent: "+error.message);}
-});
-</script>
-</body>
-</html>
+currentMessagesRef=ref(db,"supportChats/"+uid+"/me
