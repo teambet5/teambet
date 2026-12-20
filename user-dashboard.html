@@ -7,195 +7,290 @@
 <title>TeamBet Sports</title>
 
 <style>
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#080f1c;
+ color:white;
+ padding-bottom:85px;
 }
 
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #080f1c;
-  color: white;
-  padding-bottom: 85px;
+header{
+ padding:20px;
+ background:#111e30;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #26364b;
 }
 
-header {
-  padding: 20px;
-  background: #111e30;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #26364b;
+.logo{
+ font-size:23px;
+ font-weight:bold;
+ color:#facc15;
 }
 
-.logo {
-  font-size: 23px;
-  font-weight: bold;
-  color: #facc15;
+.profile{
+ background:#26364b;
+ padding:10px;
+ border-radius:50%;
 }
 
-.profile {
-  background: #26364b;
-  padding: 10px;
-  border-radius: 50%;
+.container{padding:16px}
+
+.welcome{
+ color:#94a3b8;
+ font-size:14px;
 }
 
-.container {
-  padding: 16px;
+.wallet{
+ background:linear-gradient(135deg,#164e45,#12352f);
+ padding:22px;
+ border-radius:16px;
+ margin-top:18px;
+ border:1px solid #237c61;
 }
 
-.welcome {
-  color: #94a3b8;
-  font-size: 14px;
+.wallet h2{
+ font-size:14px;
+ color:#bbf7d0;
 }
 
-.wallet {
-  background: linear-gradient(135deg,#164e45,#12352f);
-  padding: 22px;
-  border-radius: 16px;
-  margin-top: 18px;
-  border: 1px solid #237c61;
+.balance{
+ font-size:36px;
+ font-weight:bold;
+ color:#4ade80;
 }
 
-.wallet h2 {
-  font-size: 14px;
-  color: #bbf7d0;
+.small{
+ color:#a7f3d0;
+ font-size:12px;
 }
 
-.balance {
-  font-size: 36px;
-  font-weight: bold;
-  color: #4ade80;
+.section-title{
+ margin-top:27px;
+ margin-bottom:14px;
+ font-size:19px;
+ font-weight:bold;
 }
 
-.small {
-  color: #a7f3d0;
-  font-size: 12px;
+.match{
+ background:#172438;
+ border:1px solid #293b52;
+ border-radius:15px;
+ padding:17px;
+ margin-bottom:15px;
 }
 
-.section-title {
-  margin-top: 27px;
-  margin-bottom: 14px;
-  font-size: 19px;
-  font-weight: bold;
+.match-top{
+ display:flex;
+ justify-content:space-between;
+ color:#94a3b8;
+ font-size:12px;
 }
 
-.match {
-  background: #172438;
-  border: 1px solid #293b52;
-  border-radius: 15px;
-  padding: 17px;
-  margin-bottom: 15px;
+.teams{
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+ padding:22px 0;
+ text-align:center;
 }
 
-.match-top {
-  display: flex;
-  justify-content: space-between;
-  color: #94a3b8;
-  font-size: 12px;
+.team{
+ font-size:17px;
+ font-weight:bold;
 }
 
-.teams {
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  padding: 22px 0;
-  text-align: center;
+.flag{
+ font-size:32px;
+ display:block;
+ margin-bottom:8px;
 }
 
-.team {
-  font-size: 17px;
-  font-weight: bold;
+.vs{
+ color:#facc15;
+ font-weight:bold;
 }
 
-.flag {
-  font-size: 32px;
-  display: block;
-  margin-bottom: 8px;
+.match-status{
+ background:#26364b;
+ padding:10px;
+ border-radius:8px;
+ text-align:center;
+ color:#facc15;
+ font-size:12px;
 }
 
-.vs {
-  color: #facc15;
-  font-weight: bold;
+.stats{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ margin-top:15px;
 }
 
-.match-status {
-  background: #26364b;
-  padding: 10px;
-  border-radius: 8px;
-  text-align: center;
-  color: #facc15;
-  font-size: 12px;
+.stat-card{
+ background:#172438;
+ padding:18px;
+ border-radius:13px;
+ border:1px solid #293b52;
 }
 
-.stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 15px;
+.stat-card h3{
+ color:#94a3b8;
+ font-size:12px;
 }
 
-.stat-card {
-  background: #172438;
-  padding: 18px;
-  border-radius: 13px;
-  border: 1px solid #293b52;
+.stat-card p{
+ font-size:23px;
+ font-weight:bold;
+ margin-bottom:0;
+ color:#facc15;
 }
 
-.stat-card h3 {
-  color: #94a3b8;
-  font-size: 12px;
+.info{
+ background:#172438;
+ padding:17px;
+ border-radius:13px;
+ margin-top:15px;
+ color:#cbd5e1;
 }
 
-.stat-card p {
-  font-size: 23px;
-  font-weight: bold;
-  margin-bottom: 0;
-  color: #facc15;
+button{
+ background:#eab308;
+ border:none;
+ padding:12px 20px;
+ border-radius:8px;
+ font-weight:bold;
+ cursor:pointer;
 }
 
-.info {
-  background: #172438;
-  padding: 17px;
-  border-radius: 13px;
-  margin-top: 15px;
-  color: #cbd5e1;
+#userEmail{overflow-wrap:anywhere}
+
+/* SUPPORT CHAT */
+
+.support-box{
+ background:#172438;
+ border:1px solid #293b52;
+ border-radius:15px;
+ overflow:hidden;
 }
 
-.bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  background: #111e30;
-  display: flex;
-  justify-content: space-around;
-  padding: 14px 5px;
-  border-top: 1px solid #293b52;
+.support-header{
+ background:#111e30;
+ padding:17px;
+ border-bottom:1px solid #293b52;
 }
 
-.bottom-nav a {
-  color: #94a3b8;
-  text-decoration: none;
-  font-size: 12px;
-  text-align: center;
+.support-header h3{
+ margin:0;
+ color:#facc15;
 }
 
-.bottom-nav a.active {
-  color: #facc15;
+.support-header p{
+ margin-bottom:0;
+ font-size:12px;
+ color:#94a3b8;
 }
 
-button {
-  background: #eab308;
-  border: none;
-  padding: 12px 20px;
-  border-radius: 8px;
-  font-weight: bold;
-  cursor: pointer;
+.online{
+ color:#4ade80;
+ font-size:12px;
+ margin-top:7px;
 }
 
-#userEmail {
-  overflow-wrap: anywhere;
+.chat-messages{
+ height:320px;
+ overflow-y:auto;
+ padding:14px;
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+}
+
+.message{
+ max-width:85%;
+ padding:11px 13px;
+ border-radius:12px;
+ font-size:14px;
+ overflow-wrap:anywhere;
+}
+
+.message.user{
+ align-self:flex-end;
+ background:#14532d;
+ color:#dcfce7;
+ border-bottom-right-radius:3px;
+}
+
+.message.admin{
+ align-self:flex-start;
+ background:#26364b;
+ color:white;
+ border-bottom-left-radius:3px;
+}
+
+.message small{
+ display:block;
+ font-size:10px;
+ color:#cbd5e1;
+ margin-top:6px;
+}
+
+.chat-input{
+ display:flex;
+ gap:8px;
+ padding:12px;
+ background:#111e30;
+ border-top:1px solid #293b52;
+}
+
+.chat-input input{
+ flex:1;
+ min-width:0;
+ padding:12px;
+ border:1px solid #334155;
+ background:#080f1c;
+ color:white;
+ border-radius:8px;
+ outline:none;
+}
+
+.chat-input button{
+ padding:12px 16px;
+}
+
+#chatStatus{
+ padding:0 12px 10px;
+ color:#facc15;
+ font-size:12px;
+}
+
+.bottom-nav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ width:100%;
+ background:#111e30;
+ display:flex;
+ justify-content:space-around;
+ padding:12px 2px;
+ border-top:1px solid #293b52;
+ z-index:10;
+}
+
+.bottom-nav a{
+ color:#94a3b8;
+ text-decoration:none;
+ font-size:11px;
+ text-align:center;
+ flex:1;
+}
+
+.bottom-nav a.active{
+ color:#facc15;
 }
 </style>
 </head>
@@ -203,131 +298,151 @@ button {
 <body>
 
 <header>
-  <div class="logo">🏏 TeamBet</div>
-  <div class="profile">👤</div>
+ <div class="logo">🏏 TeamBet</div>
+ <div class="profile">👤</div>
 </header>
 
 <div class="container">
 
-  <p class="welcome">WELCOME BACK</p>
-  <h2 id="userEmail">Loading...</h2>
+ <p class="welcome">WELCOME BACK</p>
+ <h2 id="userEmail">Loading...</h2>
 
-  <div class="wallet">
-    <h2>MY WALLET</h2>
-    <div class="balance" id="points">Loading...</div>
-    <p class="small">Your redeemable real balance</p>
+ <div class="wallet">
+  <h2>MY WALLET</h2>
+  <div class="balance" id="points">0</div>
+  <p class="small">Virtual points only — no cash value.</p>
+ </div>
+
+ <div class="section-title">🏆 Sports Dashboard</div>
+
+ <div class="stats">
+
+  <div class="stat-card">
+   <h3>MY PREDICTIONS</h3>
+   <p id="predictionCount">0</p>
   </div>
 
-  <div class="section-title">
-    🏆 Sports Dashboard
+  <div class="stat-card">
+   <h3>MY POINTS</h3>
+   <p id="statbalance">0</p>
   </div>
 
-  <div class="stats">
+ </div>
 
-    <div class="stat-card">
-      <h3>MY PREDICTIONS</h3>
-      <p id="predictionCount">0</p>
-    </div>
+ <div class="section-title">🏏 Cricket Matches</div>
 
-    <div class="stat-card">
-      <h3>MY balance</h3>
-      <p id="statbalance">0</p>
-    </div>
-
+ <div class="match">
+  <div class="match-top">
+   <span>INTERNATIONAL CRICKET</span>
+   <span>UPCOMING</span>
   </div>
 
-  <div class="section-title">
-    🏏 Cricket Matches
+  <div class="teams">
+   <div class="team">
+    <span class="flag">🇮🇳</span>
+    INDIA
+   </div>
+
+   <div class="vs">VS</div>
+
+   <div class="team">
+    <span class="flag">🇦🇺</span>
+    AUSTRALIA
+   </div>
   </div>
 
-  <div class="match">
+  <div class="match-status">
+   Match details coming soon
+  </div>
+ </div>
 
-    <div class="match-top">
-      <span>INTERNATIONAL CRICKET</span>
-      <span>UPCOMING</span>
-    </div>
-
-    <div class="teams">
-
-      <div class="team">
-        <span class="flag">🇮🇳</span>
-        INDIA
-      </div>
-
-      <div class="vs">VS</div>
-
-      <div class="team">
-        <span class="flag">🇦🇺</span>
-        AUSTRALIA
-      </div>
-
-    </div>
-
-    <div class="match-status">
-      Match details coming soon
-    </div>
-
+ <div class="match">
+  <div class="match-top">
+   <span>INTERNATIONAL CRICKET</span>
+   <span>UPCOMING</span>
   </div>
 
-  <div class="match">
+  <div class="teams">
+   <div class="team">
+    <span class="flag">🏴</span>
+    ENGLAND
+   </div>
 
-    <div class="match-top">
-      <span>INTERNATIONAL CRICKET</span>
-      <span>UPCOMING</span>
-    </div>
+   <div class="vs">VS</div>
 
-    <div class="teams">
-
-      <div class="team">
-        <span class="flag">🏴</span>
-        ENGLAND
-      </div>
-
-      <div class="vs">VS</div>
-
-      <div class="team">
-        <span class="flag">🇿🇦</span>
-        SOUTH AFRICA
-      </div>
-
-    </div>
-
-    <div class="match-status">
-      Match details coming soon
-    </div>
-
+   <div class="team">
+    <span class="flag">🇿🇦</span>
+    SOUTH AFRICA
+   </div>
   </div>
 
-  <div class="section-title">
-    📊 My Predictions
+  <div class="match-status">
+   Match details coming soon
+  </div>
+ </div>
+
+ <div class="section-title">📊 My Predictions</div>
+
+ <div class="info">
+  Your prediction history will appear here.
+ </div>
+
+ <div class="section-title">👤 My Account</div>
+
+ <div class="info">
+  <p>Email: <span id="accountEmail">Loading...</span></p>
+  <p>Account Status: Active</p>
+  <button id="logoutBtn">Logout</button>
+ </div>
+
+ <!-- SUPPORT TEAM CHAT -->
+
+ <div class="section-title" id="support">
+  🎧 Support Team
+ </div>
+
+ <div class="support-box">
+
+  <div class="support-header">
+   <h3>TeamBet Customer Support</h3>
+   <p>Send a message to our support team.</p>
+   <div class="online">● Support Chat</div>
   </div>
 
-  <div class="info">
-    Your prediction history will appear here.
+  <div class="chat-messages" id="chatMessages">
+   <div style="color:#94a3b8;text-align:center;font-size:13px">
+    Loading messages...
+   </div>
   </div>
 
-  <div class="section-title">
-    👤 My Account
+  <div id="chatStatus"></div>
+
+  <div class="chat-input">
+   <input
+    type="text"
+    id="chatInput"
+    placeholder="Type your message..."
+    maxlength="1000"
+   >
+
+   <button id="sendBtn">Send ➤</button>
   </div>
 
-  <div class="info">
-    <p>Email: <span id="accountEmail">Loading...</span></p>
-    <p>Account Status: Active</p>
-    <button id="logoutBtn">Logout</button>
-  </div>
+ </div>
 
 </div>
 
 <div class="bottom-nav">
-  <a href="#" class="active">🏠<br>Home</a>
-  <a href="#matches">🏏<br>Matches</a>
-  <a href="#predictions">📊<br>Predictions</a>
-  <a href="#account">👤<br>Profile</a>
+ <a href="#" class="active">🏠<br>Home</a>
+ <a href="#matches">🏏<br>Matches</a>
+ <a href="#predictions">📊<br>History</a>
+ <a href="#account">👤<br>Profile</a>
+ <a href="#support">🎧<br>Support</a>
 </div>
 
 <script type="module">
 
-import { initializeApp }
+import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
 
 import {
@@ -339,7 +454,9 @@ import {
 import {
  getDatabase,
  ref,
- onValue
+ onValue,
+ push,
+ set
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 
 const firebaseConfig = {
@@ -357,55 +474,194 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getDatabase(app);
 
-onAuthStateChanged(auth, (user) => {
+let currentUser = null;
+let sending = false;
 
- if (user) {
+const chatMessages = document.getElementById("chatMessages");
+const chatInput = document.getElementById("chatInput");
+const sendBtn = document.getElementById("sendBtn");
+const chatStatus = document.getElementById("chatStatus");
 
-   document.getElementById("userEmail").innerText =
-   user.email;
+function showStatus(message){
+ chatStatus.textContent = message;
+}
 
-   document.getElementById("accountEmail").innerText =
-   user.email;
+function displayMessages(snapshot){
 
-   const userRef = ref(db,"users/"+user.uid);
+ chatMessages.innerHTML = "";
 
-   onValue(userRef, (snapshot) => {
+ if(!snapshot.exists()){
+  chatMessages.innerHTML =
+   '<div style="text-align:center;color:#94a3b8;font-size:13px">No messages yet. Start a conversation!</div>';
+  return;
+ }
 
-     if(snapshot.exists()) {
+ snapshot.forEach((child)=>{
 
-       const data = snapshot.val();
-       const total = Number(data.balance) || 0;
+  const msg = child.val();
 
-       document.getElementById("balance").innerText =
-       total.toLocaleString("en-IN");
+  const messageDiv = document.createElement("div");
 
-       document.getElementById("statbalance").innerText =
-       total.toLocaleString("en-IN");
+  messageDiv.className =
+   "message " + (msg.sender === "admin" ? "admin" : "user");
 
-     }
+  const sender = document.createElement("strong");
+  sender.textContent =
+   msg.sender === "admin" ? "Support Team" : "You";
 
-   }, (error) => {
-     document.getElementById("balance").innerText =
-     "Unavailable";
-     console.error(error);
-   });
+  const content = document.createElement("div");
+  content.textContent = msg.text || "";
 
- } else {
+  const time = document.createElement("small");
 
-   window.location.href = "login.html";
+  time.textContent = msg.time
+   ? new Date(msg.time).toLocaleString()
+   : "";
 
+  messageDiv.appendChild(sender);
+  messageDiv.appendChild(content);
+  messageDiv.appendChild(time);
+
+  chatMessages.appendChild(messageDiv);
+
+ });
+
+ chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+onAuthStateChanged(auth,(user)=>{
+
+ if(!user){
+  window.location.href = "login.html";
+  return;
+ }
+
+ currentUser = user;
+
+ document.getElementById("userEmail").textContent =
+  user.email || "User";
+
+ document.getElementById("accountEmail").textContent =
+  user.email || "";
+
+ // USER POINTS
+
+ const userRef = ref(db,"users/"+user.uid);
+
+ onValue(userRef,(snapshot)=>{
+
+  const data = snapshot.val() || {};
+  const total = Number(data.balance) || 0;
+
+  document.getElementById("points").textContent =
+   total.toLocaleString("en-IN");
+
+  document.getElementById("statbalance").textContent =
+   total.toLocaleString("en-IN");
+
+ },(error)=>{
+
+  document.getElementById("points").textContent =
+   "Unavailable";
+
+  console.error("Points error:",error);
+
+ });
+
+ // SUPPORT CHAT LISTENER
+
+ const messagesRef = ref(
+  db,
+  "supportChats/"+user.uid+"/messages"
+ );
+
+ onValue(messagesRef,(snapshot)=>{
+
+  displayMessages(snapshot);
+
+  showStatus("");
+
+ },(error)=>{
+
+  showStatus("Unable to load chat: "+error.message);
+  console.error("Chat error:",error);
+
+ });
+
+});
+
+// SEND MESSAGE
+
+async function sendMessage(){
+
+ if(!currentUser || sending) return;
+
+ const text = chatInput.value.trim();
+
+ if(!text) return;
+
+ if(text.length > 1000){
+  showStatus("Message is too long.");
+  return;
+ }
+
+ sending = true;
+ sendBtn.disabled = true;
+ sendBtn.textContent = "Sending...";
+
+ try{
+
+  const messagesRef = ref(
+   db,
+   "supportChats/"+currentUser.uid+"/messages"
+  );
+
+  const newMessage = push(messagesRef);
+
+  await set(newMessage,{
+   sender:"user",
+   text:text,
+   time:Date.now()
+  });
+
+  chatInput.value = "";
+  showStatus("Message sent successfully.");
+
+ }catch(error){
+
+  showStatus("Message failed: "+error.message);
+  console.error(error);
+
+ }finally{
+
+  sending = false;
+  sendBtn.disabled = false;
+  sendBtn.textContent = "Send ➤";
+
+ }
+
+}
+
+sendBtn.addEventListener("click",sendMessage);
+
+chatInput.addEventListener("keydown",(event)=>{
+
+ if(event.key === "Enter"){
+  sendMessage();
  }
 
 });
 
-document.getElementById("logoutBtn").onclick =
-async () => {
+// LOGOUT
 
- try {
-   await signOut(auth);
-   window.location.href = "login.html";
- } catch(error) {
-   alert(error.message);
+document.getElementById("logoutBtn").onclick =
+async ()=>{
+
+ try{
+  await signOut(auth);
+  window.location.href = "login.html";
+ }catch(error){
+  alert(error.message);
  }
 
 };
@@ -413,5 +669,4 @@ async () => {
 </script>
 
 </body>
-  </html>
-        
+</html>
