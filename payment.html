@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TeamBet - Service Payment</title>
+<link rel="stylesheet" href="payment.css">
+</head>
+<body>
+<header>
+  <h2>TeamBet Services</h2>
+  <p>Online Service Order & Payment</p>
+</header>
+
+    <p id="userEmail">Checking login...</p>
+
+    <label>Amount (₹)</label>
+    <input id="amount" type="number" min="1" placeholder="Enter service amount">
+
+    <label>Service Details</label>
+    <textarea id="details" placeholder="Describe the service you need"></textarea>
+
+    <button id="demoPay">Create Demo Order</button>
+    <p class="notice">Demo only: no real payment will be collected.</p>
+    <p id="message"></p>
+  </section>
+
+  <section class="card">
+    <h3>My Service Orders</h3>
+    <div id="myOrders">Loading orders...</div>
+  </section>
+</main>
+
+<script type="module" src="payment.js"></script>
+</body>
+</html>
