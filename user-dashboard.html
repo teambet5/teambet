@@ -5,310 +5,81 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TeamBet Sports</title>
-
 <style>
 *{box-sizing:border-box}
-
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#080f1c;
- color:white;
- padding-bottom:85px;
-}
-
-header{
- padding:20px;
- background:#111e30;
- display:flex;
- justify-content:space-between;
- align-items:center;
- border-bottom:1px solid #26364b;
-}
-
-.logo{
- font-size:23px;
- font-weight:bold;
- color:#facc15;
-}
-
-.profile{
- background:#26364b;
- padding:10px;
- border-radius:50%;
-}
-
+body{margin:0;font-family:Arial,sans-serif;background:#080f1c;color:white;padding-bottom:85px}
+header{padding:20px;background:#111e30;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #26364b}
+.logo{font-size:23px;font-weight:bold;color:#facc15}
+.profile{background:#26364b;padding:10px;border-radius:50%}
 .container{padding:16px}
-
 .welcome{color:#94a3b8;font-size:14px}
-
-.wallet{
- background:linear-gradient(135deg,#164e45,#12352f);
- padding:22px;
- border-radius:16px;
- margin-top:18px;
- border:1px solid #237c61;
-}
-
-.wallet h2{
- font-size:14px;
- color:#bbf7d0;
-}
-
-.balance{
- font-size:36px;
- font-weight:bold;
- color:#4ade80;
-}
-
+.wallet{background:linear-gradient(135deg,#164e45,#12352f);padding:22px;border-radius:16px;margin-top:18px;border:1px solid #237c61}
+.wallet h2{font-size:14px;color:#bbf7d0}
+.balance{font-size:36px;font-weight:bold;color:#4ade80}
 .small{color:#a7f3d0;font-size:12px}
-
-.section-title{
- margin-top:27px;
- margin-bottom:14px;
- font-size:19px;
- font-weight:bold;
-}
-
-.match{
- background:#172438;
- border:1px solid #293b52;
- border-radius:15px;
- padding:17px;
- margin-bottom:15px;
-}
-
-.match-top{
- display:flex;
- justify-content:space-between;
- color:#94a3b8;
- font-size:12px;
-}
-
-.teams{
- display:flex;
- justify-content:space-around;
- align-items:center;
- padding:22px 0;
- text-align:center;
-}
-
+.section-title{margin-top:27px;margin-bottom:14px;font-size:19px;font-weight:bold}
+.match{background:#172438;border:1px solid #293b52;border-radius:15px;padding:17px;margin-bottom:15px}
+.match-top{display:flex;justify-content:space-between;color:#94a3b8;font-size:12px}
+.teams{display:flex;justify-content:space-around;align-items:center;padding:22px 0;text-align:center}
 .team{font-size:17px;font-weight:bold}
 .flag{font-size:32px;display:block;margin-bottom:8px}
 .vs{color:#facc15;font-weight:bold}
-
-.match-status{
- background:#26364b;
- padding:10px;
- border-radius:8px;
- text-align:center;
- color:#facc15;
- font-size:12px;
-}
-
-.stats{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
- margin-top:15px;
-}
-
-.stat-card{
- background:#172438;
- padding:18px;
- border-radius:13px;
- border:1px solid #293b52;
-}
-
+.match-status{background:#26364b;padding:10px;border-radius:8px;text-align:center;color:#facc15;font-size:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.stat-card{background:#172438;padding:18px;border-radius:13px;border:1px solid #293b52}
 .stat-card h3{color:#94a3b8;font-size:12px}
-
-.stat-card p{
- font-size:23px;
- font-weight:bold;
- margin-bottom:0;
- color:#facc15;
-}
-
-.info{
- background:#172438;
- padding:17px;
- border-radius:13px;
- margin-top:15px;
- color:#cbd5e1;
-}
-
-button{
- background:#eab308;
- border:none;
- padding:12px 20px;
- border-radius:8px;
- font-weight:bold;
- cursor:pointer;
-}
-
+.stat-card p{font-size:23px;font-weight:bold;margin-bottom:0;color:#facc15}
+.info{background:#172438;padding:17px;border-radius:13px;margin-top:15px;color:#cbd5e1}
+button{background:#eab308;border:none;padding:12px 20px;border-radius:8px;font-weight:bold;cursor:pointer}
 button:disabled{opacity:.5;cursor:not-allowed}
-
 #userEmail{overflow-wrap:anywhere}
-
-/* VIRTUAL POINTS */
-
-.deposit-box{
- background:#172438;
- border:1px solid #293b52;
- padding:18px;
- border-radius:15px;
-}
-
-.deposit-box select{
- width:100%;
- padding:13px;
- margin:12px 0;
- background:#080f1c;
- color:white;
- border:1px solid #334155;
- border-radius:8px;
- font-size:15px;
-}
-
-.request-item{
- background:#26364b;
- padding:13px;
- border-radius:9px;
- margin-top:10px;
- font-size:13px;
-}
-
+.deposit-box{background:#172438;border:1px solid #293b52;padding:18px;border-radius:15px}
+.deposit-box select{width:100%;padding:13px;margin:12px 0;background:#080f1c;color:white;border:1px solid #334155;border-radius:8px;font-size:15px}
+.request-item{background:#26364b;padding:13px;border-radius:9px;margin-top:10px;font-size:13px}
 .request-item p{margin:6px 0}
-
-.pending{color:#facc15}
-.approved{color:#4ade80}
-.rejected{color:#f87171}
-
-#requestMessage{
- font-size:13px;
- color:#facc15;
-}
-
-/* SUPPORT CHAT */
-
-.support-box{
- background:#172438;
- border:1px solid #293b52;
- border-radius:15px;
- overflow:hidden;
-}
-
-.support-header{
- background:#111e30;
- padding:17px;
- border-bottom:1px solid #293b52;
-}
-
+.pending{color:#facc15}.approved{color:#4ade80}.rejected{color:#f87171}
+#requestMessage{font-size:13px;color:#facc15}
+.support-box{background:#172438;border:1px solid #293b52;border-radius:15px;overflow:hidden}
+.support-header{background:#111e30;padding:17px;border-bottom:1px solid #293b52}
 .support-header h3{margin:0;color:#facc15}
-
-.support-header p{
- margin-bottom:0;
- font-size:12px;
- color:#94a3b8;
-}
-
-.online{
- color:#4ade80;
- font-size:12px;
- margin-top:7px;
-}
-
-.chat-messages{
- height:320px;
- overflow-y:auto;
- padding:14px;
- display:flex;
- flex-direction:column;
- gap:12px;
-}
-
-.message{
- max-width:85%;
- padding:11px 13px;
- border-radius:12px;
- font-size:14px;
- overflow-wrap:anywhere;
-}
-
-.message.user{
- align-self:flex-end;
- background:#14532d;
- color:#dcfce7;
- border-bottom-right-radius:3px;
-}
-
-.message.admin{
- align-self:flex-start;
- background:#26364b;
- color:white;
- border-bottom-left-radius:3px;
-}
-
-.message small{
- display:block;
- font-size:10px;
- color:#cbd5e1;
- margin-top:6px;
-}
-
-.chat-input{
- display:flex;
- gap:8px;
- padding:12px;
- background:#111e30;
- border-top:1px solid #293b52;
-}
-
-.chat-input input{
- flex:1;
- min-width:0;
- padding:12px;
- border:1px solid #334155;
- background:#080f1c;
- color:white;
- border-radius:8px;
- outline:none;
-}
-
+.support-header p{margin-bottom:0;font-size:12px;color:#94a3b8}
+.online{color:#4ade80;font-size:12px;margin-top:7px}
+.chat-messages{height:320px;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:12px}
+.message{max-width:85%;padding:11px 13px;border-radius:12px;font-size:14px;overflow-wrap:anywhere}
+.message.user{align-self:flex-end;background:#14532d;color:#dcfce7;border-bottom-right-radius:3px}
+.message.admin{align-self:flex-start;background:#26364b;color:white;border-bottom-left-radius:3px}
+.message small{display:block;font-size:10px;color:#cbd5e1;margin-top:6px}
+.chat-input{display:flex;gap:8px;padding:12px;background:#111e30;border-top:1px solid #293b52}
+.chat-input input{flex:1;min-width:0;padding:12px;border:1px solid #334155;background:#080f1c;color:white;border-radius:8px;outline:none}
 .chat-input button{padding:12px 16px}
-
-#chatStatus{
- padding:0 12px 10px;
- color:#facc15;
- font-size:12px;
-}
-
-.bottom-nav{
- position:fixed;
- bottom:0;
- left:0;
- width:100%;
- background:#111e30;
- display:flex;
- justify-content:space-around;
- padding:12px 2px;
- border-top:1px solid #293b52;
- z-index:10;
-}
-
-.bottom-nav a{
- color:#94a3b8;
- text-decoration:none;
- font-size:11px;
- text-align:center;
- flex:1;
-}
-
+#chatStatus{padding:0 12px 10px;color:#facc15;font-size:12px}
+.bottom-nav{position:fixed;bottom:0;left:0;width:100%;background:#111e30;display:flex;justify-content:space-around;padding:12px 2px;border-top:1px solid #293b52;z-index:10}
+.bottom-nav a{color:#94a3b8;text-decoration:none;font-size:11px;text-align:center;flex:1}
 .bottom-nav a.active{color:#facc15}
 
+/* SERVICE PAYMENT LINK */
+.payment-card{
+ background:linear-gradient(135deg,#172f49,#182438);
+ border:1px solid #d4af37;
+ border-radius:15px;
+ padding:20px;
+}
+.payment-card h3{color:#facc15;margin-top:0}
+.payment-card p{color:#cbd5e1;font-size:13px;line-height:1.6}
+.payment-link{
+ display:block;
+ text-align:center;
+ text-decoration:none;
+ background:#eab308;
+ color:#111827;
+ padding:14px;
+ border-radius:9px;
+ font-weight:bold;
+ margin-top:15px;
+}
+.demo-note{color:#facc15;font-size:12px}
 </style>
 </head>
-
 <body>
 
 <header>
@@ -321,545 +92,252 @@ button:disabled{opacity:.5;cursor:not-allowed}
  <p class="welcome">WELCOME BACK</p>
  <h2 id="userEmail">Loading...</h2>
 
- <!-- WALLET -->
-
  <div class="wallet">
   <h2>MY VIRTUAL POINTS</h2>
   <div class="balance" id="points">0</div>
   <p class="small">Educational demo points only — no cash value.</p>
  </div>
 
- <!-- POINTS REQUEST -->
-
- <div class="section-title" id="deposit">
-  ➕ Virtual Points Request
- </div>
-
+ <div class="section-title" id="deposit">➕ Virtual Points Request</div>
  <div class="deposit-box">
-
   <h3>Request Virtual Points</h3>
-
-  <p class="small">
-   Select a virtual points package.
-  </p>
-
+  <p class="small">Select a virtual points package.</p>
   <select id="pointsAmount">
    <option value="500">500 Points</option>
    <option value="1000">1000 Points</option>
    <option value="2000">2000 Points</option>
    <option value="5000">5000 Points</option>
   </select>
-
-  <button id="requestPointsBtn">
-   Submit Request
-  </button>
-
+  <button id="requestPointsBtn">Submit Request</button>
   <p id="requestMessage"></p>
-
   <h3>My Request History</h3>
-
-  <div id="myRequests">
-   Loading requests...
-  </div>
-
+  <div id="myRequests">Loading requests...</div>
  </div>
 
- <!-- DASHBOARD -->
+ <!-- NEW SERVICE PAYMENT SECTION -->
+ <div class="section-title" id="payment">💳 Service Payment & Orders</div>
+ <div class="payment-card">
+  <h3>Online Services</h3>
+  <p>
+   Book an online service and create a service order.
+   View your order details and demo status on the payment page.
+  </p>
+  <a class="payment-link" href="payment.html">
+   Open Service Payment →
+  </a>
+  <p class="demo-note">
+   Demo mode only. No real payment or money transfer.
+  </p>
+ </div>
 
  <div class="section-title">🏆 Sports Dashboard</div>
-
  <div class="stats">
-
   <div class="stat-card">
    <h3>MY PREDICTIONS</h3>
    <p id="predictionCount">0</p>
   </div>
-
   <div class="stat-card">
    <h3>MY POINTS</h3>
    <p id="statbalance">0</p>
   </div>
-
  </div>
 
- <!-- MATCHES -->
-
- <div class="section-title" id="matches">
-  🏏 Cricket Matches
+ <div class="section-title" id="matches">🏏 Cricket Matches</div>
+ <div class="match">
+  <div class="match-top">
+   <span>INTERNATIONAL CRICKET</span><span>UPCOMING</span>
+  </div>
+  <div class="teams">
+   <div class="team"><span class="flag">🇮🇳</span>INDIA</div>
+   <div class="vs">VS</div>
+   <div class="team"><span class="flag">🇦🇺</span>AUSTRALIA</div>
+  </div>
+  <div class="match-status">Match details coming soon</div>
  </div>
 
  <div class="match">
-
   <div class="match-top">
-   <span>INTERNATIONAL CRICKET</span>
-   <span>UPCOMING</span>
+   <span>INTERNATIONAL CRICKET</span><span>UPCOMING</span>
   </div>
-
   <div class="teams">
-   <div class="team">
-    <span class="flag">🇮🇳</span>
-    INDIA
-   </div>
-
+   <div class="team"><span class="flag">🏴</span>ENGLAND</div>
    <div class="vs">VS</div>
-
-   <div class="team">
-    <span class="flag">🇦🇺</span>
-    AUSTRALIA
-   </div>
+   <div class="team"><span class="flag">🇿🇦</span>SOUTH AFRICA</div>
   </div>
-
-  <div class="match-status">
-   Match details coming soon
-  </div>
-
+  <div class="match-status">Match details coming soon</div>
  </div>
 
- <div class="match">
+ <div class="section-title" id="predictions">📊 My Predictions</div>
+ <div class="info">Your prediction history will appear here.</div>
 
-  <div class="match-top">
-   <span>INTERNATIONAL CRICKET</span>
-   <span>UPCOMING</span>
-  </div>
-
-  <div class="teams">
-   <div class="team">
-    <span class="flag">🏴</span>
-    ENGLAND
-   </div>
-
-   <div class="vs">VS</div>
-
-   <div class="team">
-    <span class="flag">🇿🇦</span>
-    SOUTH AFRICA
-   </div>
-  </div>
-
-  <div class="match-status">
-   Match details coming soon
-  </div>
-
- </div>
-
- <!-- HISTORY -->
-
- <div class="section-title" id="predictions">
-  📊 My Predictions
- </div>
-
- <div class="info">
-  Your prediction history will appear here.
- </div>
-
- <!-- ACCOUNT -->
-
- <div class="section-title" id="account">
-  👤 My Account
- </div>
-
+ <div class="section-title" id="account">👤 My Account</div>
  <div class="info">
   <p>Email: <span id="accountEmail">Loading...</span></p>
   <p>Account Status: Active</p>
   <button id="logoutBtn">Logout</button>
  </div>
 
- <!-- SUPPORT -->
-
- <div class="section-title" id="support">
-  🎧 Support Team
- </div>
-
+ <div class="section-title" id="support">🎧 Support Team</div>
  <div class="support-box">
-
   <div class="support-header">
    <h3>TeamBet Customer Support</h3>
    <p>Send a message to our support team.</p>
    <div class="online">● Support Chat</div>
   </div>
-
   <div class="chat-messages" id="chatMessages">
-   <div style="color:#94a3b8;text-align:center;font-size:13px">
-    Loading messages...
-   </div>
+   <div style="color:#94a3b8;text-align:center;font-size:13px">Loading messages...</div>
   </div>
-
   <div id="chatStatus"></div>
-
   <div class="chat-input">
-   <input
-    type="text"
-    id="chatInput"
-    placeholder="Type your message..."
-    maxlength="1000"
-   >
+   <input type="text" id="chatInput" placeholder="Type your message..." maxlength="1000">
    <button id="sendBtn">Send ➤</button>
   </div>
-
  </div>
 
 </div>
 
-<!-- BOTTOM NAV -->
-
 <div class="bottom-nav">
  <a href="#" class="active">🏠<br>Home</a>
  <a href="#matches">🏏<br>Matches</a>
- <a href="#predictions">📊<br>History</a>
+ <a href="payment.html">💳<br>Payment</a>
  <a href="#account">👤<br>Profile</a>
  <a href="#support">🎧<br>Support</a>
 </div>
 
 <script type="module">
-
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-
-import {
- getAuth,
- onAuthStateChanged,
- signOut
-} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-
-import {
- getDatabase,
- ref,
- onValue,
- push,
- set,
- get
-} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import {getAuth,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import {getDatabase,ref,onValue,push,set} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 
 const firebaseConfig = {
- apiKey: "AIzaSyAhIB4eW8AD7cVw_otGoKuSEhGIo1wXoTk",
- authDomain: "teambet-fb537.firebaseapp.com",
- databaseURL: "https://teambet-fb537-default-rtdb.firebaseio.com",
- projectId: "teambet-fb537",
- storageBucket: "teambet-fb537.firebasestorage.app",
- messagingSenderId: "20120888348",
- appId: "1:20888388348:web:8157771291b6e13f102bd9",
- measurementId: "G-QGG6FPG7Z8"
+ apiKey:"AIzaSyAhIB4eW8AD7cVw_otGoKuSEhGIo1wXoTk",
+ authDomain:"teambet-fb537.firebaseapp.com",
+ databaseURL:"https://teambet-fb537-default-rtdb.firebaseio.com",
+ projectId:"teambet-fb537",
+ storageBucket:"teambet-fb537.firebasestorage.app",
+ messagingSenderId:"20120888348",
+ appId:"1:20120888348:web:8157771291b6e13f102bd9",
+ measurementId:"G-QGG6FPG7Z8"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getDatabase(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getDatabase(app);
+let currentUser=null;
+let sending=false;
+let requestSending=false;
 
-let currentUser = null;
-let sending = false;
-let requestSending = false;
+const chatMessages=document.getElementById("chatMessages");
+const chatInput=document.getElementById("chatInput");
+const sendBtn=document.getElementById("sendBtn");
+const chatStatus=document.getElementById("chatStatus");
 
-const chatMessages = document.getElementById("chatMessages");
-const chatInput = document.getElementById("chatInput");
-const sendBtn = document.getElementById("sendBtn");
-const chatStatus = document.getElementById("chatStatus");
-
-function showStatus(message){
- chatStatus.textContent = message;
-}
-
-// DISPLAY CHAT
+function showStatus(message){chatStatus.textContent=message;}
 
 function displayMessages(snapshot){
-
- chatMessages.innerHTML = "";
-
+ chatMessages.innerHTML="";
  if(!snapshot.exists()){
-  chatMessages.innerHTML =
-   '<div style="text-align:center;color:#94a3b8;font-size:13px">No messages yet. Start a conversation!</div>';
+  chatMessages.textContent="No messages yet. Start a conversation!";
   return;
  }
-
- snapshot.forEach((child)=>{
-
-  const msg = child.val();
-
-  const messageDiv = document.createElement("div");
-
-  messageDiv.className =
-   "message " + (msg.sender === "admin" ? "admin" : "user");
-
-  const sender = document.createElement("strong");
-  sender.textContent =
-   msg.sender === "admin" ? "Support Team" : "You";
-
-  const content = document.createElement("div");
-  content.textContent = msg.text || "";
-
-  const time = document.createElement("small");
-
-  time.textContent = msg.time
-   ? new Date(msg.time).toLocaleString()
-   : "";
-
-  messageDiv.appendChild(sender);
-  messageDiv.appendChild(content);
-  messageDiv.appendChild(time);
-
-  chatMessages.appendChild(messageDiv);
-
+ snapshot.forEach(child=>{
+  const msg=child.val();
+  const div=document.createElement("div");
+  div.className="message "+(msg.sender==="admin"?"admin":"user");
+  const sender=document.createElement("strong");
+  sender.textContent=msg.sender==="admin"?"Support Team":"You";
+  const content=document.createElement("div");
+  content.textContent=msg.text||"";
+  const time=document.createElement("small");
+  time.textContent=msg.time?new Date(msg.time).toLocaleString():"";
+  div.append(sender,content,time);
+  chatMessages.appendChild(div);
  });
-
- chatMessages.scrollTop = chatMessages.scrollHeight;
+ chatMessages.scrollTop=chatMessages.scrollHeight;
 }
 
-// LOGIN
-
-onAuthStateChanged(auth,(user)=>{
-
+onAuthStateChanged(auth,user=>{
  if(!user){
-  window.location.href = "login.html";
+  window.location.href="login.html";
   return;
  }
+ currentUser=user;
+ document.getElementById("userEmail").textContent=user.email||"User";
+ document.getElementById("accountEmail").textContent=user.email||"";
 
- currentUser = user;
+ onValue(ref(db,"users/"+user.uid+"/Wallet/Balance"),snapshot=>{
+  const total=Number(snapshot.val())||0;
+  document.getElementById("points").textContent=total.toLocaleString("en-IN");
+  document.getElementById("statbalance").textContent=total.toLocaleString("en-IN");
+ },error=>console.error("Points error:",error));
 
- document.getElementById("userEmail").textContent =
-  user.email || "User";
-
- document.getElementById("accountEmail").textContent =
-  user.email || "";
-
- // USER POINTS - CORRECT DATABASE PATH
-
- const walletRef = ref(
-  db,
-  "users/"+user.uid+"/Wallet/Balance"
- );
-
- onValue(walletRef,(snapshot)=>{
-
-  const total = Number(snapshot.val()) || 0;
-
-  document.getElementById("points").textContent =
-   total.toLocaleString("en-IN");
-
-  document.getElementById("statbalance").textContent =
-   total.toLocaleString("en-IN");
-
- },(error)=>{
-
-  document.getElementById("points").textContent =
-   "Unavailable";
-
-  console.error("Points error:",error);
-
- });
-
- // SUPPORT CHAT
-
- const messagesRef = ref(
-  db,
-  "supportChats/"+user.uid+"/messages"
- );
-
- onValue(messagesRef,(snapshot)=>{
-
+ onValue(ref(db,"supportChats/"+user.uid+"/messages"),snapshot=>{
   displayMessages(snapshot);
   showStatus("");
+ },error=>showStatus("Unable to load chat: "+error.message));
 
- },(error)=>{
-
-  showStatus("Unable to load chat: "+error.message);
-  console.error(error);
-
- });
-
- // REQUEST HISTORY
-
- onValue(ref(db,"pointsRequests"),(snapshot)=>{
-
-  const box = document.getElementById("myRequests");
-  box.innerHTML = "";
-
-  if(!snapshot.exists()){
-   box.textContent = "No requests found.";
-   return;
-  }
-
-  let found = false;
-
-  snapshot.forEach((child)=>{
-
-   const data = child.val();
-
-   if(!data || data.uid !== currentUser.uid) return;
-
-   found = true;
-
-   const item = document.createElement("div");
-   item.className = "request-item";
-
-   const amount = document.createElement("p");
-   amount.textContent =
-    "Points: "+Number(data.points || 0);
-
-   const status = document.createElement("p");
-   status.textContent =
-    "Status: "+(data.status || "pending");
-
-   status.className =
-    data.status === "approved" ? "approved" :
-    data.status === "rejected" ? "rejected" :
-    "pending";
-
-   const date = document.createElement("p");
-   date.textContent = data.createdAt
-    ? new Date(data.createdAt).toLocaleString()
-    : "";
-
-   item.append(amount,status,date);
+ onValue(ref(db,"pointsRequests"),snapshot=>{
+  const box=document.getElementById("myRequests");
+  box.innerHTML="";
+  if(!snapshot.exists()){box.textContent="No requests found.";return;}
+  let found=false;
+  snapshot.forEach(child=>{
+   const data=child.val();
+   if(!data||data.uid!==currentUser.uid)return;
+   found=true;
+   const item=document.createElement("div");
+   item.className="request-item";
+   const p=document.createElement("p");
+   p.textContent="Points: "+Number(data.points||0);
+   const s=document.createElement("p");
+   s.textContent="Status: "+(data.status||"pending");
+   s.className=data.status==="approved"?"approved":data.status==="rejected"?"rejected":"pending";
+   const d=document.createElement("p");
+   d.textContent=data.createdAt?new Date(data.createdAt).toLocaleString():"";
+   item.append(p,s,d);
    box.appendChild(item);
-
   });
-
-  if(!found){
-   box.textContent = "No requests found.";
-  }
-
- },(error)=>{
-  document.getElementById("myRequests").textContent =
-   "Unable to load requests.";
-  console.error(error);
- });
-
+  if(!found)box.textContent="No requests found.";
+ },error=>{document.getElementById("myRequests").textContent="Unable to load requests.";console.error(error);});
 });
 
-// SEND VIRTUAL POINTS REQUEST
-
-document.getElementById("requestPointsBtn")
-.addEventListener("click",async()=>{
-
- const message =
-  document.getElementById("requestMessage");
-
- if(!currentUser || requestSending) return;
-
- const points = Number(
-  document.getElementById("pointsAmount").value
- );
-
- if(![500,1000,2000,5000].includes(points)){
-  message.textContent = "Invalid selection.";
-  return;
- }
-
- requestSending = true;
-
- const button =
-  document.getElementById("requestPointsBtn");
-
- button.disabled = true;
- button.textContent = "Submitting...";
-
+document.getElementById("requestPointsBtn").addEventListener("click",async()=>{
+ const msg=document.getElementById("requestMessage");
+ if(!currentUser||requestSending)return;
+ const points=Number(document.getElementById("pointsAmount").value);
+ if(![500,1000,2000,5000].includes(points)){msg.textContent="Invalid selection.";return;}
+ requestSending=true;
+ const button=document.getElementById("requestPointsBtn");
+ button.disabled=true;
+ button.textContent="Submitting...";
  try{
-
-  const requestsRef = ref(db,"pointsRequests");
-  const newRequest = push(requestsRef);
-
-  await set(newRequest,{
-   uid:currentUser.uid,
-   points:points,
-   status:"pending",
-   createdAt:Date.now()
-  });
-
-  message.textContent =
-   "Request submitted successfully!";
-
- }catch(error){
-
-  message.textContent =
-   "Error: "+error.message;
-
-  console.error(error);
-
- }finally{
-
-  requestSending = false;
-  button.disabled = false;
-  button.textContent = "Submit Request";
-
- }
-
+  const newRequest=push(ref(db,"pointsRequests"));
+  await set(newRequest,{uid:currentUser.uid,points,status:"pending",createdAt:Date.now()});
+  msg.textContent="Request submitted successfully!";
+ }catch(error){msg.textContent="Error: "+error.message;}
+ finally{requestSending=false;button.disabled=false;button.textContent="Submit Request";}
 });
-
-// SEND SUPPORT MESSAGE
 
 async function sendMessage(){
-
- if(!currentUser || sending) return;
-
- const text = chatInput.value.trim();
-
- if(!text) return;
-
- sending = true;
- sendBtn.disabled = true;
- sendBtn.textContent = "Sending...";
-
+ if(!currentUser||sending)return;
+ const text=chatInput.value.trim();
+ if(!text)return;
+ sending=true;sendBtn.disabled=true;sendBtn.textContent="Sending...";
  try{
-
-  const messagesRef = ref(
-   db,
-   "supportChats/"+currentUser.uid+"/messages"
-  );
-
-  const newMessage = push(messagesRef);
-
-  await set(newMessage,{
-   sender:"user",
-   text:text,
-   time:Date.now()
-  });
-
-  chatInput.value = "";
+  const newMessage=push(ref(db,"supportChats/"+currentUser.uid+"/messages"));
+  await set(newMessage,{sender:"user",text,time:Date.now()});
+  chatInput.value="";
   showStatus("Message sent successfully.");
-
- }catch(error){
-
-  showStatus("Message failed: "+error.message);
-  console.error(error);
-
- }finally{
-
-  sending = false;
-  sendBtn.disabled = false;
-  sendBtn.textContent = "Send ➤";
-
- }
-
+ }catch(error){showStatus("Message failed: "+error.message);}
+ finally{sending=false;sendBtn.disabled=false;sendBtn.textContent="Send ➤";}
 }
-
 sendBtn.addEventListener("click",sendMessage);
+chatInput.addEventListener("keydown",event=>{if(event.key==="Enter")sendMessage();});
 
-chatInput.addEventListener("keydown",(event)=>{
-
- if(event.key === "Enter"){
-  sendMessage();
- }
-
-});
-
-// LOGOUT
-
-document.getElementById("logoutBtn").onclick =
-async ()=>{
-
- try{
-
-  await signOut(auth);
-  window.location.href = "login.html";
-
- }catch(error){
-
-  alert(error.message);
-
- }
-
+document.getElementById("logoutBtn").onclick=async()=>{
+ try{await signOut(auth);window.location.href="login.html";}
+ catch(error){alert(error.message);}
 };
-
 </script>
-
 </body>
 </html>
