@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TeamBet - Points Requests</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#080f1c;
+ color:white;
+}
+header{
+ background:#111c2e;
+ padding:20px;
+ border-bottom:1px solid #26364d;
+}
+header h2{margin:0;color:#e9bd55}
+.container{padding:18px;max-width:850px;margin:auto}
+.card{
+ background:#142136;
+ padding:16px;
+ border-radius:12px;
+ margin-bottom:14px;
+ border:1px solid #26364d;
+}
+h3{margin-top:0}
+.muted{color:#9eacc1;font-size:13px}
+button{
+ border:0;
+ padding:11px 16px;
+ border-radius:7px;
+ font-weight:bold;
+ cursor:pointer;
+ margin:5px 5px 0 0;
+}
+.approve{background:#13a36b;color:white}
+.reject{background:#e34c55;color:white}
+.refresh{background:#e9bd55;color:#111}
+.status{color:#e9bd55;font-weight:bold}
+#message{color:#e9bd55;margin:12px 0}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>TeamBet Admin</h2>
+<p>Virtual Points Requests</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h3>Points Request Management</h3>
+<p class="muted">Review educational demo points requests.</p>
+<button class="refresh" onclick="loadRequests()">
+Refresh Requests
+</button>
+<div id="message">Loading...</div>
+</div>
+
+<div id="requests"></div>
+
+</div>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+
+import {
+ getAuth,onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+import {
+ getDatabase,ref,get,update
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyAhIB4eW8AD7cVw_otGoKuSEhGIo1wXoTk",
+ authDomain: "teambet-fb537.firebaseapp.com",
+ databaseURL: "https://teambet-fb537-default-rtdb.firebaseio.com",
+ projectId: "teambet-fb537",
+ storageBucket: "teambet-fb537.firebasestorage.app",
+ messagingSenderId: "YOUR_SENDER_ID",
+ appId: "YOUR_APP_ID"
+};
+
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getDatabase(app);
+
+let adminUID=null;
+
+onAuthStateChanged(auth,async user=>{
+ if(!user){
+  document.getElementById("message").innerText=
+  "Please login as admin first.";
+  return;
+ }
+
+ try{
+  const adminSnap=await get(ref(db,"admin/"+user.uid));
+
+  if(!adminSnap.exists() || adminSnap.val()!==true){
+   document.getElementById("message").innerText=
+   "Access denied. Admin only.";
+   return;
+  }
+
+  adminUID=user.uid;
+  loadRequests();
+
+ }catch(error){
+  document.getElementById("message").innerText=error.message;
+ }
+});
+
+window.loadRequests=async function(){
+
+ if(!adminUID)return;
+
+ const box=document.getElementById("requests");
+ const msg=document.getElementById("message");
+
+ box.innerHTML="";
+ msg.innerText="Loading requests...";
+
+ try{
+  const snap=await get(ref(db,"pointsRequests"));
+
+  if(!snap.exists()){
+   msg.innerText="No requests found.";
+   return;
+  }
+
+  const data=snap.val();
+  let count=0;
+
+  Object.entries(data).forEach(([id,r])=>{
+
+   if(!r || r.status!=="pending")return;
+
+   count++;
+
+   const card=document.createElement("div");
+   card.className="card";
+
+   const title=document.createElement("h3");
+   title.textContent="Points Request";
+
+   const uid=document.createElement("p");
+   uid.textContent="User UID: "+(r.uid||id);
+
+   const points=document.createElement("p");
+   points.textContent="Points: "+Number(r.points||0);
+
+   const status=document.createElement("p");
+   status.className="status";
+   status.textContent="Status: "+r.status;
+
+   card.append(title,uid,points,status);
+
+   const reject=document.createElement("button");
+   reject.className="reject";
+   reject.textContent="Reject";
+
+   reject.onclick=()=>changeStatus(id,"rejected");
+
+   card.append(reject);
+   box.append(card);
+  });
+
+  msg.innerText=count+" Pending Requests";
+
+  if(count===0)msg.innerText="No pending requests.";
+
+ }catch(error){
+  msg.innerText="Error: "+error.message;
+ }
+};
+
+async function changeStatus(id,status){
+
+ if(!adminUID)return;
+
+ if(!confirm("Are you sure?"))return;
+
+ try{
+  const snap=await get(ref(db,"pointsRequests/"+id));
+
+  if(!snap.exists() || snap.val().status!=="pending"){
+   alert("Request is no longer pending.");
+   loadRequests();
+   return;
+  }
+
+  /*
+   * Status-only prototype.
+   * Points must be credited by a trusted
+   * server-side Firebase Function.
+   */
+
+  await update(ref(db,"pointsRequests/"+id),{
+   status:status,
+   reviewedBy:adminUID,
+   reviewedAt:Date.now()
+  });
+
+  alert("Request "+status);
+  loadRequests();
+
+ }catch(error){
+  alert("Error: "+error.message);
+ }
+}
+
+</script>
+</body>
+</html>
