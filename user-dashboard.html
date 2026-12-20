@@ -40,10 +40,7 @@ header{
 
 .container{padding:16px}
 
-.welcome{
- color:#94a3b8;
- font-size:14px;
-}
+.welcome{color:#94a3b8;font-size:14px}
 
 .wallet{
  background:linear-gradient(135deg,#164e45,#12352f);
@@ -64,10 +61,7 @@ header{
  color:#4ade80;
 }
 
-.small{
- color:#a7f3d0;
- font-size:12px;
-}
+.small{color:#a7f3d0;font-size:12px}
 
 .section-title{
  margin-top:27px;
@@ -99,21 +93,9 @@ header{
  text-align:center;
 }
 
-.team{
- font-size:17px;
- font-weight:bold;
-}
-
-.flag{
- font-size:32px;
- display:block;
- margin-bottom:8px;
-}
-
-.vs{
- color:#facc15;
- font-weight:bold;
-}
+.team{font-size:17px;font-weight:bold}
+.flag{font-size:32px;display:block;margin-bottom:8px}
+.vs{color:#facc15;font-weight:bold}
 
 .match-status{
  background:#26364b;
@@ -138,10 +120,7 @@ header{
  border:1px solid #293b52;
 }
 
-.stat-card h3{
- color:#94a3b8;
- font-size:12px;
-}
+.stat-card h3{color:#94a3b8;font-size:12px}
 
 .stat-card p{
  font-size:23px;
@@ -167,7 +146,48 @@ button{
  cursor:pointer;
 }
 
+button:disabled{opacity:.5;cursor:not-allowed}
+
 #userEmail{overflow-wrap:anywhere}
+
+/* VIRTUAL POINTS */
+
+.deposit-box{
+ background:#172438;
+ border:1px solid #293b52;
+ padding:18px;
+ border-radius:15px;
+}
+
+.deposit-box select{
+ width:100%;
+ padding:13px;
+ margin:12px 0;
+ background:#080f1c;
+ color:white;
+ border:1px solid #334155;
+ border-radius:8px;
+ font-size:15px;
+}
+
+.request-item{
+ background:#26364b;
+ padding:13px;
+ border-radius:9px;
+ margin-top:10px;
+ font-size:13px;
+}
+
+.request-item p{margin:6px 0}
+
+.pending{color:#facc15}
+.approved{color:#4ade80}
+.rejected{color:#f87171}
+
+#requestMessage{
+ font-size:13px;
+ color:#facc15;
+}
 
 /* SUPPORT CHAT */
 
@@ -184,10 +204,7 @@ button{
  border-bottom:1px solid #293b52;
 }
 
-.support-header h3{
- margin:0;
- color:#facc15;
-}
+.support-header h3{margin:0;color:#facc15}
 
 .support-header p{
  margin-bottom:0;
@@ -258,9 +275,7 @@ button{
  outline:none;
 }
 
-.chat-input button{
- padding:12px 16px;
-}
+.chat-input button{padding:12px 16px}
 
 #chatStatus{
  padding:0 12px 10px;
@@ -289,9 +304,8 @@ button{
  flex:1;
 }
 
-.bottom-nav a.active{
- color:#facc15;
-}
+.bottom-nav a.active{color:#facc15}
+
 </style>
 </head>
 
@@ -307,11 +321,50 @@ button{
  <p class="welcome">WELCOME BACK</p>
  <h2 id="userEmail">Loading...</h2>
 
+ <!-- WALLET -->
+
  <div class="wallet">
-  <h2>MY WALLET</h2>
+  <h2>MY VIRTUAL POINTS</h2>
   <div class="balance" id="points">0</div>
-  <p class="small">Virtual points only — no cash value.</p>
+  <p class="small">Educational demo points only — no cash value.</p>
  </div>
+
+ <!-- POINTS REQUEST -->
+
+ <div class="section-title" id="deposit">
+  ➕ Virtual Points Request
+ </div>
+
+ <div class="deposit-box">
+
+  <h3>Request Virtual Points</h3>
+
+  <p class="small">
+   Select a virtual points package.
+  </p>
+
+  <select id="pointsAmount">
+   <option value="500">500 Points</option>
+   <option value="1000">1000 Points</option>
+   <option value="2000">2000 Points</option>
+   <option value="5000">5000 Points</option>
+  </select>
+
+  <button id="requestPointsBtn">
+   Submit Request
+  </button>
+
+  <p id="requestMessage"></p>
+
+  <h3>My Request History</h3>
+
+  <div id="myRequests">
+   Loading requests...
+  </div>
+
+ </div>
+
+ <!-- DASHBOARD -->
 
  <div class="section-title">🏆 Sports Dashboard</div>
 
@@ -329,9 +382,14 @@ button{
 
  </div>
 
- <div class="section-title">🏏 Cricket Matches</div>
+ <!-- MATCHES -->
+
+ <div class="section-title" id="matches">
+  🏏 Cricket Matches
+ </div>
 
  <div class="match">
+
   <div class="match-top">
    <span>INTERNATIONAL CRICKET</span>
    <span>UPCOMING</span>
@@ -354,9 +412,11 @@ button{
   <div class="match-status">
    Match details coming soon
   </div>
+
  </div>
 
  <div class="match">
+
   <div class="match-top">
    <span>INTERNATIONAL CRICKET</span>
    <span>UPCOMING</span>
@@ -379,15 +439,24 @@ button{
   <div class="match-status">
    Match details coming soon
   </div>
+
  </div>
 
- <div class="section-title">📊 My Predictions</div>
+ <!-- HISTORY -->
+
+ <div class="section-title" id="predictions">
+  📊 My Predictions
+ </div>
 
  <div class="info">
   Your prediction history will appear here.
  </div>
 
- <div class="section-title">👤 My Account</div>
+ <!-- ACCOUNT -->
+
+ <div class="section-title" id="account">
+  👤 My Account
+ </div>
 
  <div class="info">
   <p>Email: <span id="accountEmail">Loading...</span></p>
@@ -395,7 +464,7 @@ button{
   <button id="logoutBtn">Logout</button>
  </div>
 
- <!-- SUPPORT TEAM CHAT -->
+ <!-- SUPPORT -->
 
  <div class="section-title" id="support">
   🎧 Support Team
@@ -424,13 +493,14 @@ button{
     placeholder="Type your message..."
     maxlength="1000"
    >
-
    <button id="sendBtn">Send ➤</button>
   </div>
 
  </div>
 
 </div>
+
+<!-- BOTTOM NAV -->
 
 <div class="bottom-nav">
  <a href="#" class="active">🏠<br>Home</a>
@@ -456,7 +526,8 @@ import {
  ref,
  onValue,
  push,
- set
+ set,
+ get
 } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
 
 const firebaseConfig = {
@@ -466,7 +537,7 @@ const firebaseConfig = {
  projectId: "teambet-fb537",
  storageBucket: "teambet-fb537.firebasestorage.app",
  messagingSenderId: "20120888348",
- appId: "1:20120888348:web:8157771291b6e13f102bd9",
+ appId: "1:20888388348:web:8157771291b6e13f102bd9",
  measurementId: "G-QGG6FPG7Z8"
 };
 
@@ -476,6 +547,7 @@ const db = getDatabase(app);
 
 let currentUser = null;
 let sending = false;
+let requestSending = false;
 
 const chatMessages = document.getElementById("chatMessages");
 const chatInput = document.getElementById("chatInput");
@@ -485,6 +557,8 @@ const chatStatus = document.getElementById("chatStatus");
 function showStatus(message){
  chatStatus.textContent = message;
 }
+
+// DISPLAY CHAT
 
 function displayMessages(snapshot){
 
@@ -529,6 +603,8 @@ function displayMessages(snapshot){
  chatMessages.scrollTop = chatMessages.scrollHeight;
 }
 
+// LOGIN
+
 onAuthStateChanged(auth,(user)=>{
 
  if(!user){
@@ -544,14 +620,16 @@ onAuthStateChanged(auth,(user)=>{
  document.getElementById("accountEmail").textContent =
   user.email || "";
 
- // USER POINTS
+ // USER POINTS - CORRECT DATABASE PATH
 
- const userRef = ref(db,"users/"+user.uid);
+ const walletRef = ref(
+  db,
+  "users/"+user.uid+"/Wallet/Balance"
+ );
 
- onValue(userRef,(snapshot)=>{
+ onValue(walletRef,(snapshot)=>{
 
-  const data = snapshot.val() || {};
-  const total = Number(data.balance) || 0;
+  const total = Number(snapshot.val()) || 0;
 
   document.getElementById("points").textContent =
    total.toLocaleString("en-IN");
@@ -568,7 +646,7 @@ onAuthStateChanged(auth,(user)=>{
 
  });
 
- // SUPPORT CHAT LISTENER
+ // SUPPORT CHAT
 
  const messagesRef = ref(
   db,
@@ -578,19 +656,135 @@ onAuthStateChanged(auth,(user)=>{
  onValue(messagesRef,(snapshot)=>{
 
   displayMessages(snapshot);
-
   showStatus("");
 
  },(error)=>{
 
   showStatus("Unable to load chat: "+error.message);
-  console.error("Chat error:",error);
+  console.error(error);
 
+ });
+
+ // REQUEST HISTORY
+
+ onValue(ref(db,"pointsRequests"),(snapshot)=>{
+
+  const box = document.getElementById("myRequests");
+  box.innerHTML = "";
+
+  if(!snapshot.exists()){
+   box.textContent = "No requests found.";
+   return;
+  }
+
+  let found = false;
+
+  snapshot.forEach((child)=>{
+
+   const data = child.val();
+
+   if(!data || data.uid !== currentUser.uid) return;
+
+   found = true;
+
+   const item = document.createElement("div");
+   item.className = "request-item";
+
+   const amount = document.createElement("p");
+   amount.textContent =
+    "Points: "+Number(data.points || 0);
+
+   const status = document.createElement("p");
+   status.textContent =
+    "Status: "+(data.status || "pending");
+
+   status.className =
+    data.status === "approved" ? "approved" :
+    data.status === "rejected" ? "rejected" :
+    "pending";
+
+   const date = document.createElement("p");
+   date.textContent = data.createdAt
+    ? new Date(data.createdAt).toLocaleString()
+    : "";
+
+   item.append(amount,status,date);
+   box.appendChild(item);
+
+  });
+
+  if(!found){
+   box.textContent = "No requests found.";
+  }
+
+ },(error)=>{
+  document.getElementById("myRequests").textContent =
+   "Unable to load requests.";
+  console.error(error);
  });
 
 });
 
-// SEND MESSAGE
+// SEND VIRTUAL POINTS REQUEST
+
+document.getElementById("requestPointsBtn")
+.addEventListener("click",async()=>{
+
+ const message =
+  document.getElementById("requestMessage");
+
+ if(!currentUser || requestSending) return;
+
+ const points = Number(
+  document.getElementById("pointsAmount").value
+ );
+
+ if(![500,1000,2000,5000].includes(points)){
+  message.textContent = "Invalid selection.";
+  return;
+ }
+
+ requestSending = true;
+
+ const button =
+  document.getElementById("requestPointsBtn");
+
+ button.disabled = true;
+ button.textContent = "Submitting...";
+
+ try{
+
+  const requestsRef = ref(db,"pointsRequests");
+  const newRequest = push(requestsRef);
+
+  await set(newRequest,{
+   uid:currentUser.uid,
+   points:points,
+   status:"pending",
+   createdAt:Date.now()
+  });
+
+  message.textContent =
+   "Request submitted successfully!";
+
+ }catch(error){
+
+  message.textContent =
+   "Error: "+error.message;
+
+  console.error(error);
+
+ }finally{
+
+  requestSending = false;
+  button.disabled = false;
+  button.textContent = "Submit Request";
+
+ }
+
+});
+
+// SEND SUPPORT MESSAGE
 
 async function sendMessage(){
 
@@ -599,11 +793,6 @@ async function sendMessage(){
  const text = chatInput.value.trim();
 
  if(!text) return;
-
- if(text.length > 1000){
-  showStatus("Message is too long.");
-  return;
- }
 
  sending = true;
  sendBtn.disabled = true;
@@ -658,10 +847,14 @@ document.getElementById("logoutBtn").onclick =
 async ()=>{
 
  try{
+
   await signOut(auth);
   window.location.href = "login.html";
+
  }catch(error){
+
   alert(error.message);
+
  }
 
 };
